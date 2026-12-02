@@ -1,5 +1,7 @@
+import { isPresenterWindow, publishPresentationState, subscribePresentationState } from '../../../shared/presentation-sync';
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
+import { introPages } from './intro-slides';
 import housingSource from './assets/california-housing.json';
 import dabDatasetUrl from './assets/california-housing-dab.json?url';
 import mnistStudyReplayUrl from './assets/mnist-study-replay.json?url';
@@ -261,7 +263,9 @@ const subscribeHousing = (listener: () => void) => { housingListeners.add(listen
 
 const readHousingBrush = () => housingBrush;
 
-const updateHousingBrush = (next: HousingBrush) => { housingBrush = next; housingListeners.forEach(fn => fn()); };
+const updateHousingBrush = (next: HousingBrush) => { housingBrush = next; housingListeners.forEach(fn => fn()); publishPresentationState('housing-brush', next); };
+const stopHousingSync = subscribePresentationState<HousingBrush>('housing-brush', next => { housingBrush = next; housingListeners.forEach(fn => fn()); });
+if (import.meta.hot) import.meta.hot.dispose(stopHousingSync);
 
 const housingInside = (p: [number, number], extent: [number, number, number, number]) => p[0] >= extent[0] && p[0] <= extent[2] && p[1] >= extent[1] && p[1] <= extent[3];
 
@@ -910,6 +914,8 @@ const dabEngineHeight = (Math.max(...dabMapPositions.map(p => p[1])) - dabMinY) 
 
 const dabOffsetX = dabMinX - dabEngineWidth * .1, dabOffsetY = dabMinY - dabEngineHeight * .1;
 
+type SharedDabFrame = { frame: LiveDabFrame; original: boolean; inside: boolean; radius: number; pointer: { x: number; y: number; shiftKey?: boolean } | null };
+
 const CaliforniaDabDemo: Page = () => {
   const active = useIsActivePage();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -924,6 +930,8 @@ const CaliforniaDabDemo: Page = () => {
   const [groups, setGroups] = useState<HousingBrushGroup[]>([{ id: 0, color: dabBrushColors[0], selected: new Set(), isCurrent: true }]);
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
   const [engaged, setEngaged] = useState(false);
+  const remoteFrame = useRef<SharedDabFrame | null>(null);
+  const lastBroadcast = useRef(0);
   const brush: HousingBrush = selected.size ? { source: 'dab', extent: [0, 0, 1, 1] } : null;
 
   const draw = (frame?: LiveDabFrame) => {
@@ -973,6 +981,9 @@ const CaliforniaDabDemo: Page = () => {
       context.strokeStyle = painter.shiftKey ? '#8b303a' : '#32975c'; context.lineWidth = 1; context.stroke();
     }
     context.globalAlpha = 1;
+    canvas.dataset.syncedFromPresenter = String(!!remoteFrame.current && !isPresenterWindow());
+    canvas.dataset.painterX = String(painter?.x ?? '');
+    canvas.dataset.painterY = String(painter?.y ?? '');
     canvas.dataset.painterVisible = String(painterVisible);
     canvas.dataset.painterRadius = String(radius.current);
     canvas.dataset.mode = frame?.mode ?? 'inspect';
@@ -985,6 +996,10 @@ const CaliforniaDabDemo: Page = () => {
     canvas.dataset.selectedCount = String(chosen.length);
     canvas.dataset.brushes = JSON.stringify(frame?.brushes ?? []);
     canvas.dataset.brushedPositions = JSON.stringify(chosen.map(p => [p.index, p.x, p.y, p.color]));
+    if (active && isPresenterWindow() && frame && performance.now() - lastBroadcast.current >= 33) {
+      lastBroadcast.current = performance.now();
+      publishPresentationState('dab-live-frame', { frame, original: originalRef.current, inside: inside.current, radius: radius.current, pointer: painterPointer.current });
+    }
     if (points) {
       const key = JSON.stringify(frame?.brushes ?? []);
       if (key !== selectionKey.current) {
@@ -996,12 +1011,24 @@ const CaliforniaDabDemo: Page = () => {
   };
 
   useLayoutEffect(() => { draw(engineRef.current?.getFrame()); }, []);
+  useEffect(() => subscribePresentationState<SharedDabFrame>('dab-live-frame', packet => {
+    if (isPresenterWindow()) return;
+    remoteFrame.current = packet;
+    originalRef.current = packet.original;
+    inside.current = packet.inside;
+    radius.current = packet.radius;
+    painterPointer.current = packet.pointer;
+    setOriginal(packet.original);
+    setReady(true);
+    draw(packet.frame);
+  }), []);
   useEffect(() => {
     if (!active && !engaged) return;
     let disposed = false, raf = 0;
     const run = (time: number) => {
       if (disposed) return;
-      draw(engineRef.current?.tick(time));
+      // Incoming authoritative frames already paint the audience canvas.
+      if (isPresenterWindow() || !remoteFrame.current) draw(engineRef.current?.tick(time));
       raf = requestAnimationFrame(run);
     };
     if (engineRef.current) raf = requestAnimationFrame(run);
@@ -1106,7 +1133,11 @@ const CaliforniaDabDemo: Page = () => {
         <span style={{ width: 12, height: 12, borderRadius: '50%', background: group.color }} />Brush {group.id + 1}
       </span>)}
     </div>
-    <div data-osd-interactive="" style={{ position: 'absolute', right: 102, top: 890, display: 'flex', gap: 16 }} onClick={event => event.stopPropagation()}>
+    <div data-osd-interactive="" style={{ position: 'absolute', right: 102, top: 890, display: 'flex', gap: 16 }} onClick={event => {
+      event.stopPropagation();
+      // Return mouse users to slide shortcuts; keyboard activation retains focus.
+      if (event.detail > 0) (event.target as HTMLElement).closest('button')?.blur();
+    }}>
       <button type="button" disabled={!ready || !groups.some(group => group.isCurrent && group.selected.size > 0) || groups.length >= 10} style={buttonStyle} onClick={() => {
         inside.current = false; dragging.current = false;
         engineRef.current?.addBrush(originalRef.current);
@@ -1158,6 +1189,7 @@ const MnistUserStudy: Page = () => {
   useEffect(() => {
     const canvas = canvasRef.current, ctx = canvas?.getContext('2d');
     if (!canvas || !ctx || !replay || !atlas) return;
+    let clockStartedAt = Date.now();
     const sprites = ['#20252c', bostonAccent, '#b43c45'].map(color => {
       const sheet = document.createElement('canvas'); sheet.width = atlas.width; sheet.height = atlas.height;
       const c = sheet.getContext('2d')!; c.drawImage(atlas, 0, 0); c.globalCompositeOperation = 'source-in'; c.fillStyle = color; c.fillRect(0, 0, sheet.width, sheet.height); return sheet;
@@ -1226,14 +1258,16 @@ const MnistUserStudy: Page = () => {
         sample.forEach((id, i) => glyph(id, 17 + i % 24 * 22, 650 + Math.floor(i / 24) * 27, 25, true));
         ctx.restore();
       }
-      ctx.globalAlpha = 1; canvas.dataset.replayTime = String(Math.round(time)); canvas.dataset.selectionCounts = JSON.stringify(counts); canvas.dataset.pointCount = '1200'; canvas.dataset.dabPressed = String(a.pressed); canvas.dataset.dabCursor = JSON.stringify(a.cursor);
+      ctx.globalAlpha = 1; canvas.dataset.replayStart = String(clockStartedAt); canvas.dataset.replayTime = String(Math.round(time)); canvas.dataset.selectionCounts = JSON.stringify(counts); canvas.dataset.pointCount = '1200'; canvas.dataset.dabPressed = String(a.pressed); canvas.dataset.dabCursor = JSON.stringify(a.cursor);
     };
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     draw(active && reduced ? replay.summary.duration : 0);
     if (!active || reduced) return;
-    let raf = 0; const started = performance.now();
-    const animate = (now: number) => { draw(((now - started) * 1.25) % (replay.summary.duration + 8500)); raf = requestAnimationFrame(animate); };
-    raf = requestAnimationFrame(animate); return () => cancelAnimationFrame(raf);
+    let raf = 0;
+    const stopClock = subscribePresentationState<number>('mnist-replay-start', time => { if (!isPresenterWindow()) clockStartedAt = time; });
+    if (isPresenterWindow()) publishPresentationState('mnist-replay-start', clockStartedAt);
+    const animate = () => { draw(((Date.now() - clockStartedAt) * 1.25) % (replay.summary.duration + 8500)); raf = requestAnimationFrame(animate); };
+    raf = requestAnimationFrame(animate); return () => { cancelAnimationFrame(raf); stopClock(); };
   }, [active, replay, atlas]);
   return <section data-mnist-study="" data-ready={!!replay && !!atlas} style={{ position: 'relative', width: '100%', height: '100%', background: '#fff', fontFamily: 'Arial', color: '#000' }}>
     <AccurateReadingHeadline />
@@ -1288,9 +1322,10 @@ const DistortionBrushingResults: Page = () => <DistortionBrushingResultsScene />
 
 export const sourcePages = {
   17: UnreliableAnalysisProblem,
-  18: DimensionalityReductionFocus,
-  20: DimensionalityReductionUsagePatterns,
-  21: WhyOverreliance,
+  18: introPages[18],
+  19: introPages[19],
+  20: introPages[20],
+  21: introPages[21],
   22: WhyCherryPicking,
   23: InevitableInformationLoss,
   24: IntelligentBrushingMitigatesLoss,

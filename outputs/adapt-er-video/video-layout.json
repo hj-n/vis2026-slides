@@ -1,0 +1,20 @@
+{
+  "slideSize": [
+    1920,
+    1080
+  ],
+  "speakerRect": [
+    1584,
+    24,
+    312,
+    208
+  ],
+  "headingAdjustments": [
+    {
+      "slide": 6,
+      "text": "Target ~5% unfamiliar",
+      "oldX": "1808",
+      "videoX": 1540
+    }
+  ]
+}

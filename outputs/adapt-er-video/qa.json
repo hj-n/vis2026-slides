@@ -1,0 +1,85 @@
+{
+  "expectedDuration": 511.0,
+  "slides": [
+    {
+      "slide": 1,
+      "timestamp": 1.5,
+      "imageMeanAbsoluteError": 0.307,
+      "cameraVisible": true
+    },
+    {
+      "slide": 2,
+      "timestamp": 34.5,
+      "imageMeanAbsoluteError": 0.273,
+      "cameraVisible": true
+    },
+    {
+      "slide": 3,
+      "timestamp": 64.2,
+      "imageMeanAbsoluteError": 0.27,
+      "cameraVisible": true
+    },
+    {
+      "slide": 4,
+      "timestamp": 96.7,
+      "imageMeanAbsoluteError": 0.336,
+      "cameraVisible": true
+    },
+    {
+      "slide": 5,
+      "timestamp": 137.9,
+      "imageMeanAbsoluteError": 0.37,
+      "cameraVisible": true
+    },
+    {
+      "slide": 6,
+      "timestamp": 196.65,
+      "imageMeanAbsoluteError": 0.396,
+      "cameraVisible": true
+    },
+    {
+      "slide": 7,
+      "timestamp": 232.05,
+      "imageMeanAbsoluteError": 0.31,
+      "cameraVisible": true
+    },
+    {
+      "slide": 8,
+      "timestamp": 282.7,
+      "imageMeanAbsoluteError": 0.329,
+      "cameraVisible": true
+    },
+    {
+      "slide": 9,
+      "timestamp": 331.2,
+      "imageMeanAbsoluteError": 0.317,
+      "cameraVisible": true
+    },
+    {
+      "slide": 10,
+      "timestamp": 358.95,
+      "imageMeanAbsoluteError": 0.25,
+      "cameraVisible": true
+    },
+    {
+      "slide": 11,
+      "timestamp": 406.25,
+      "imageMeanAbsoluteError": 0.283,
+      "cameraVisible": true
+    },
+    {
+      "slide": 12,
+      "timestamp": 433.0,
+      "imageMeanAbsoluteError": 0.32,
+      "cameraVisible": true
+    },
+    {
+      "slide": 13,
+      "timestamp": 470.1,
+      "imageMeanAbsoluteError": 0.251,
+      "cameraVisible": true
+    }
+  ],
+  "mediaInfo": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/Users/hj/Desktop/vis_presentations/outputs/adapt-er-video/Adapt-ER-UIST2026.mp4':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n    encoder         : Lavf63.1.100\n  Duration: 00:08:31.00, start: 0.000000, bitrate: 424 kb/s\n  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709/unknown/unknown, progressive), 1920x1080, 263 kb/s, 30 fps, 30 tbr, 15360 tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      encoder         : Lavc63.1.100 libx264\n  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 44100 Hz, mono, fltp, 153 kb/s (default)\n    Metadata:\n      handler_name    : Core Media Audio\nAt least one output file must be specified\n",
+  "fullDecode": "passed"
+}

@@ -31,7 +31,7 @@ themeConfig:
     affiliationSize: 11px
 ---
 
-## IEEE TVCG
+## IEEE VIS / TVCG
 
 # Stop Misusing t-SNE and UMAP
 
@@ -47,9 +47,9 @@ for Visual Analytics
 />
 
 <!--
-Title and author order: https://www.ieeevis.org/year/2026/program/content/8f097b32-b19a-4015-852e-65c2b68adc89/
-Hyeon Jeon's current affiliation is Aarhus University, as requested for these decks.
-Portraits reused from the existing Autocomplete, DAB, and SNU job-talk assets.
+Hi everyone. This is Hyeon. I'm currently a postdoc at Aarhus University, and today, I'll present work with a very provocative title, "Stop Misusing t-SNE and UMAP for Visual Analytics", which is co-authored by me, Jeongin Park, Sungbok Shin from Sogang University, and my Ph.D. advisor, Jinwook Seo. 
+
+So, the message of this paper is very clear. Let's stop the misuse of t-SNE and UMAP. and I think,
 -->
 
 ---
@@ -61,7 +61,9 @@ clicks: 0
 <MisuseDefinition />
 
 <!--
-Definition supplied by the user: used for analytical tasks that investigate the structure of data that the techniques do not aim to preserve
+You'll be quite curious about what misuse is.
+
+In our work, we say that a dimensionality reduction technique is misused when it is used for analytical tasks that investigate the structure of high-dimensional data that the technique does not aim to preserve. For example,
 -->
 
 ---
@@ -73,9 +75,9 @@ clicks: 0
 <MisuseExample />
 
 <!--
-Teaser (Figure 1) from Stop Misusing t-SNE and UMAP for Visual Analytics, page 1.
-Source: https://www.hyeonjeon.com/assets/pdf/jeon26vis.pdf
-Projection artwork cropped from the original PDF; explanatory paragraphs and the figure caption are omitted. Technique labels are editable slide text.
+t-SNE and UMAP focus on preserving local structure, so they are suitable for tasks such as identifying clusters or counting their numbers. 
+
+However, they do not preserve the global relationships or densities of clusters well. This means that, if we try to use t-SNE and UMAP to investigate such characteristics of high-dimensional data, it is a misuse.
 -->
 
 ---
@@ -87,10 +89,9 @@ clicks: 0
 <MisuseByYear />
 
 <!--
-Only Figure 3(b), as cropped and supplied by the user; Figure 3(a) is not included.
-Data checked against the original PDF vector paths on page 5: https://www.hyeonjeon.com/assets/pdf/jeon26vis.pdf
-Integer values and provenance: data/figure3b.json.
-The counts refer to papers in the surveyed literature, rather than all uses of dimensionality reduction in practice.
+What we did in our study was investigate visual analytics papers that use dimensionality reduction from 2008 and count the number of misuses.
+
+And we found that t-SNE and UMAP are the most misused techniques. In particular, although only six years have passed since UMAP was introduced to the world, it has become the second most widely misused technique.
 -->
 
 ---
@@ -102,10 +103,11 @@ clicks: 0
 <MisuseByTechnique />
 
 <!--
-Reconstructed from the user-supplied crop of Figure 5, containing the count and percentage panels.
-Source: https://www.hyeonjeon.com/assets/pdf/jeon26vis.pdf (page 6, Figure 5).
-Data and provenance: data/figure5.json. The percentage panel is normalized from exactly the same counts as the count panel.
-These counts refer to technique uses in the reviewed papers; techniques can occur in multiple reviewed papers and papers can use more than one technique.
+and this is the statistics.
+Here, the blue color refers to the appropriate, or correct, use of dimensionality reduction, and the red color refers to misuse.
+
+Here, you can see on the left chart that t-SNE is the most widely used, and also most widely misused techniques. It is misused more than a double of other techniques, such as PCA and MDS. 
+And in the right plot, you can see that UMAP has the highest proportion of misuse rate. So, statistics also support our claim that t-SNE and UMAP are widely misused.
 -->
 
 ---
@@ -116,6 +118,13 @@ clicks: 1
 
 <WillMisuseStop />
 
+<!--
+and now, we identified the problem. So maybe you might ask, will people stop misusing t-SNE and UMAP? 
+[클릭]
+
+and I think the answer is no.
+-->
+
 ---
 layout: source
 title: Misuse is already a well-known problem
@@ -125,10 +134,11 @@ clicks: 0
 <KnownMisuse />
 
 <!--
-Example: Martin Wattenberg, Fernanda Viégas, and Ian Johnson. How to Use t-SNE Effectively. Distill, 2016.
-Official article and citation: https://distill.pub/2016/misread-tsne/
-DOI: https://doi.org/10.23915/distill.00002
-Screenshot supplied by the user. Article diagrams and text licensed CC BY 2.0, as stated by Distill.
+Actually, there were many reports saying that people are misusing t-SNE and UMAP, and that they have to use them in a more appropriate way. 
+
+For example, this famous Distill article written by Martin Wattenberg and other folks shows that t-SNE can be easily misused, and we should be aware of it. 
+
+However, these reports didn't resolve the problem. Despite numerous findings that people are misusing t-SNE and UMAP, the situation hasn't changed.
 -->
 
 ---
@@ -139,6 +149,16 @@ clicks: 0
 
 <WhyMisuseOccurs />
 
+<!--
+So, we believe that this is because we only pointed out the problem. 
+
+We identified that the problem exists. However, we did not know why it exists, and we did not provide effective solutions.
+
+So, we decided to not only identify the problem, but also investigate why such a problem occurs. 
+
+and to this end, we blended literature review and interview studies with practitioners and experts in dimensionality reduction. And we were able to find many underlying causes of the misuse of dimensionality reduction.
+-->
+
 ---
 layout: source
 title: Practitioners lack an understanding of how to use DR properly
@@ -146,6 +166,12 @@ clicks: 0
 ---
 
 <LimitedDrUnderstanding />
+
+<!--
+The first and most prominent finding is that practitioners do not understand how to use dimensionality reduction properly. 
+
+For example, they have misleading beliefs that t-SNE and UMAP are perfect techniques, and, of course, have no literacy in selecting appropriate dimensionality reduction techniques or hyperparameter settings that match their purpose.
+-->
 
 ---
 layout: source
@@ -156,7 +182,11 @@ clicks: 0
 <LimitedDrMotivation />
 
 <!--
-P6 quotation supplied by the user; spelling corrected from "critisim" to "criticism".
+and moreover, they lack motivation to cultivate their literacy. 
+
+For example, one of the participants report that they just use UMAP because reviewers will never claim about it, and the other participant report that they just use UMAP because their advisor recommended to use it. 
+
+So, they have little literacy, and also has limited willingness to improve it.
 -->
 
 ---
@@ -168,27 +198,25 @@ clicks: 0
 <LibrariesPromoteMisuse />
 
 <!--
-Finding from the expert interviews: Stop Misusing t-SNE and UMAP for Visual Analytics, section 6.2, Finding 2 (page 8).
-https://www.hyeonjeon.com/assets/pdf/jeon26vis.pdf
-The screenshots illustrate the readily available, polished implementations discussed by the experts; they are not presented as evidence that the documentation explicitly instructs misuse.
-UMAP GitHub README: https://github.com/lmcinnes/umap
-scikit-learn TSNE API documentation: https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html
-Screenshots captured November 1, 2026.
+And in this situation, we found that well-maintained and well-documented libraries are promoting the misuse of t-SNE and UMAP. 
+
+UMAP is served by a very well-maintained open-source library, and t-SNE has an implementation available in scikit-learn. 
+
+We found that because these two techniques are so approachable, they are also misused a lot.
 -->
 
 ---
 layout: source
 title: Intrinsic bias of human perception is promoting the misuse of t-SNE and UMAP
-clicks: 3
+clicks: 0
 ---
 
 <PerceptualBias />
 
 <!--
-Reconstructed from the user-supplied screenshot of Figure 1. Explanation text beneath the dialogue bubbles is omitted as requested.
-Source: https://www.hyeonjeon.com/assets/pdf/doh25arxiv.pdf
-The projection panels and speaker icons are original embedded images extracted from page 1 of that paper; the dialogue is editable text and appears two bubbles per click, with the final fifth bubble on the third click.
-Reference supplied by the user: Seoyoung Doh, Hyeon Jeon, Sungbok Shin, Ghulam Jilani Quadri, Nam Wook Kim, and Jinwook Seo. Understanding Bias in Perceiving Dimensionality Reduction Projections. VIS 2025 Workshop on Visualization for Communication (VisComm).
+Another interesting finding is that bias in human perception promotes the misuse of t-SNE and UMAP. The problem here is that t-SNE and UMAP provide neat and aesthetically pleasing projections, so people tend to prefer these techniques.
+
+Actually, this finding aligns with our recent study, where we empirically verify that such a bias exists. Note that this result is presented in last year's VIS at the VisComm workshop.
 -->
 
 ---
@@ -199,6 +227,15 @@ clicks: 0
 
 <AutomationSolution />
 
+<!--
+So, what will be the solution?
+
+The most naive solution that we can think about is automation. 
+So people have limited literacy and also have limited motivation to cultivate their literacy.
+
+Maybe, for them, providing a black-box system that recommends the best technique and parameter choice based on the analytical goal and situation, is needed.
+-->
+
 ---
 layout: source
 title: "Solution 1: Automation — Preliminary Results"
@@ -208,9 +245,11 @@ clicks: 0
 <AutomationResults />
 
 <!--
-Comparison image reused from DAB slide 5 (source slide 22), preserving the original accuracy and timing labels.
-Reference supplied by the user: Hyeon Jeon, Jeongin Park, Soohyun Lee, Dae Hyun Kim, Sungbok Shin, and Jinwook Seo. Dataset-Adaptive Dimensionality Reduction. IEEE VIS 2025 & TVCG.
-https://www.hyeonjeon.com/assets/pdf/jeon25tvcg.pdf
+And actually, we already have preliminary results toward this goal. In last year's VIS, I have presented a technique called dataset-adaptive dimensionality reduction, where the system automatically predicts optimal hyperparameter settings from dataset characteristics. 
+
+However, this automation harms user agency and will leave practitioners with no motivation to cultivate their literacy. This can also harm the reliability of visual analytics using dimensionality reduction, because people will not able to fix when something becomes wrong.
+
+So, we instead propose
 -->
 
 ---
@@ -222,9 +261,12 @@ clicks: 0
 <HumanCenteredAutomation />
 
 <!--
-Diagram adapted from DAB slide 9 (source slide 26), using the same California housing records, brushed selection, table, and analysis/recommendation cycle.
-Reference: Hyeon Jeon, Michaël Aupetit, Soohyun Lee, Kwon Ko, Youngtaek Kim, Ghulam Jilani Quadri, and Jinwook Seo. Distortion-Aware Brushing for Reliable Cluster Analysis in Multidimensional Projections. IEEE VIS 2026 & TVCG.
-https://www.hyeonjeon.com/assets/pdf/jeon25tvcg3.pdf
+to follow the vision of human-centered automation. 
+
+Here, we automate, but still provide users with agency and control. We automate only what users can't easily do manually, and we make users aware of what the system does so they can configure and use dimensionality-reduction projections correctly.
+For example, we can think about a system that configures dimensionality reduction automatically, but lets users know why such a selection is made.
+
+Actually, I presented work related to this direction this morning, which is called Distortion-aware brushing. So please also check the paper.
 -->
 
 ---
@@ -236,7 +278,11 @@ clicks: 0
 <DrLiteracySolution />
 
 <!--
-User-supplied tutorial photograph, conference logos, and speaker portraits recomposed from the original transparent image. Tutorial title and speaker affiliations verified against https://dasfaa2026.github.io/program/tutorials.html . Hyeon Jeon’s affiliation updated to Aarhus University as requested for these decks.
+and another solution that I recommend is, of course, facilitating discourse.
+
+I recommend enriching the related discussion in many ways, including conference tutorials, panels, and workshops. 
+
+So actually, I am working in this direction, where my colleagues Takanori and Rafael and I instructed a tutorial on the reliable use of dimensionality reduction at conferences like EuroVis.
 -->
 
 ---
@@ -248,10 +294,7 @@ clicks: 0
 <MaintainToolsSolution />
 
 <!--
-ZADU GitHub screenshot reused from the SNU job-talk source asset (zadu-github-screenshot.jpg).
-Repository: https://github.com/hj-n/zadu
-Short-paper title, author order, and venue verified against https://virtual.ieeevis.org/year/2023/paper_v-short-1036.html
-Paper: https://www.hyeonjeon.com/assets/pdf/jeon23vis.pdf
+And finally, as t-SNE and UMAP succeed also because of well-maintained libraries, I also recommend making well-maintained libraries. I think this has become much easier nowadays, thanks to GPT and Claude.
 -->
 
 ---
@@ -263,7 +306,11 @@ clicks: 0
 <ActImmediately />
 
 <!--
-P2 quotation supplied by the user: “the misuse may already have passed the point of no return”.
+and here, the very last thing I'd like to mention is that, we should act immediately.
+
+One of the experts that we interviewed warned that the misuse may already have passed the point of no return, as positive feedback that facilitates the misuse may already be spreading through citation networks. 
+
+I really recommend being aware of this issue if you love dimensionality reduction or deal with high-dimensional data in your research or analysis.
 -->
 
 ---
@@ -275,5 +322,13 @@ clicks: 0
 <VisClosing />
 
 <!--
-Shared closing slide from the other decks. The first two talks are marked complete: Distortion-aware Brushing and Stop Misusing t-SNE and UMAP.
+and this, is the end of the presentation. 
+
+The good news is that, if you liked my presentation, there are still two more chances to listen to it.
+This year, I have four full paper presentations, and I just finished the second one, so please visit the other talks if available. 
+
+And one more thing I would like to mention is that I'm currently on the job market, seeking a tenure-track faculty position worldwide.
+So please let me know if you're interested in me, or have a good opportunity.
+
+Thanks a lot, everyone, for listening to my provocative presentation, and I'd welcome any questions.
 -->

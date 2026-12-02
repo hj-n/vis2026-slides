@@ -1,7 +1,6 @@
 <script setup>
-import { useNav, useSlideContext } from '@slidev/client'
-const { $page, $clicks } = useSlideContext()
-const nav = useNav()
+import { useSlideContext } from '@slidev/client'
+const { $page } = useSlideContext()
 const assets = `${import.meta.env.BASE_URL}figs/perceptual-bias/`
 const techniques = [
   { name: 't-SNE', sourceColumn: 0 },
@@ -9,11 +8,10 @@ const techniques = [
   { name: 'PCA', sourceColumn: 5 },
   { name: 'MDS', sourceColumn: 6 },
 ]
-function reveal() { if ($clicks.value < 3) nav.next() }
 </script>
 
 <template>
-  <section class="perceptual-bias" @click.stop="reveal">
+  <section class="perceptual-bias">
     <h1><span class="reason-number">4.</span><span>Intrinsic bias of human perception is promoting the<br />misuse of t-SNE and UMAP.</span></h1>
     <svg class="projections" viewBox="0 0 812 640" role="img" aria-label="Three datasets projected using t-SNE, Isomap, PCA, and MDS. The t-SNE column is highlighted.">
       <rect x="0" y="0" width="203" height="580" rx="8" fill="#f6dffc" />
@@ -28,23 +26,23 @@ function reveal() { if ($clicks.value < 3) nav.next() }
       </g>
     </svg>
     <div class="dialogue">
-      <div v-click="1" class="dialogue-row dog">
+      <div class="dialogue-row dog">
         <div class="bubble preference">I <strong>prefer</strong> to use t-SNE for my <strong>analysis!</strong></div>
         <img class="avatar" :src="`${assets}avatar-392.png`" alt="Dog" />
       </div>
-      <div v-click="1" class="dialogue-row cat">
+      <div class="dialogue-row cat">
         <img class="avatar" :src="`${assets}avatar-391.png`" alt="Cat" />
         <div class="bubble">Why do you think so?</div>
       </div>
-      <div v-click="2" class="dialogue-row dog">
+      <div class="dialogue-row dog">
         <div class="bubble interesting">Because it looks <strong>visually interesting!</strong></div>
         <img class="avatar" :src="`${assets}avatar-392.png`" alt="Dog" />
       </div>
-      <div v-click="2" class="dialogue-row cat">
+      <div class="dialogue-row cat">
         <img class="avatar" :src="`${assets}avatar-391.png`" alt="Cat" />
         <div class="bubble faithful">Why don’t you use projections with high <strong>faithfulness?</strong></div>
       </div>
-      <div v-click="3" class="dialogue-row dog">
+      <div class="dialogue-row dog">
         <div class="bubble response">That seems important…<br />but don’t the clusters in t-SNE <strong>look good?</strong></div>
         <img class="avatar" :src="`${assets}avatar-392.png`" alt="Dog" />
       </div>

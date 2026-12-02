@@ -32,7 +32,7 @@ themeConfig:
     marginTop: 28px
     outerAlign: left
     innerAlign: center
-    nameSize: 14px
+    nameSize: 12px
     affiliationSize: 10px
 ---
 
@@ -83,32 +83,54 @@ for Reliable Cluster Analysis in Multidimensional Projections
 />
 
 <!--
-Title, author order, and coauthor affiliations: https://www.hyeonjeon.com/assets/pdf/jeon25tvcg3.pdf (page 1).
-Hyeon Jeon's affiliation updated to Aarhus University, as requested for these VIS presentations.
-Portraits reused from the existing SNU job-talk source assets.
+Hi, everyone, this is Hyeon. I'm a postdoctoral researcher at Aarhus University.
+
+Today, I'll present our TVCG paper Distortion-aware brushing, which I wrote when I was a Ph.D. student, co-authored by many colleagues and my Ph.D. advisor, Jinwook Seo.
+
+So, the talk is about a new brushing technique that overcomes the limitations of conventional brushing and works well across multidimensional data. So, Let's start.
 -->
+
 ---
 layout: source
-title: UnreliableAnalysisProblem
-clicks: 1
-sourceSlide: 17
+title: DimensionalityReductionFocus
+clicks: 0
+sourceSlide: 18
 ---
 
-<SnuSlide :source-page="17" />
+<SnuSlide :source-page="18" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 17)
+and here, I'm quite certain that you'll be curious about what multidimensional data is and what the challenge is.
 
-So, here, what we know is that, novice analysts, in many diverse disciplines, already use many machine learning and AI techniques: clustering, dimensionality reduction, regression, and so on.
+So, for a brief description of multidimensional data, think of a dataset describing people: we need their height, weight, education level, and other attributes. Each attribute is a column, or dimension, so a dataset describing a group of people becomes multidimensional.
 
-My finding is that, these are powerful tools, but they can also lead to unreliable analysis: an analysis that doesn't accurately reflect the underlying data, and can lead to incorrect conclusions.
+But the problem is that, our display only has just two axes: x and y. 
+Thus, we need to do something to visualize multidimensional data.
 
-I wanted to understand how this happens in practice.
+A widely used approach is dimensionality reduction. The purpose of dimensionality reduction here is to map multidimensional data into a 2D screen, where the original structure of the multidimensional data is maintained in the projection.
 -->
 
 ---
 layout: source
-title: DimensionalityReductionUsagePatterns
+title: InformationLossIntroduction
+clicks: 0
+sourceSlide: 19
+---
+
+<SnuSlide :source-page="19" />
+
+<!--
+But the problem here is that, in dimensionality reduction, we cannot totally avoid information loss.
+
+So this globe example can help. There is a 3D globe, and there exists many ways to project this globe in 2D. Here, you can see that even this three-dimensional surface can't be flattened into a map while preserving all of its geometry. So what happens for multidimensional data, where we have hundreds or thousands of dimensions?
+
+The information loss is inevitable and avoiding it is impossible.
+So throughout past years, I proposed technical solutions to mitigate this information loss.
+-->
+
+---
+layout: source
+title: WhyOverreliance
 clicks: 0
 sourceSlide: 20
 ---
@@ -116,20 +138,12 @@ sourceSlide: 20
 <SnuSlide :source-page="20" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 20)
-
-The first was misuse of well-known techniques. You may have heard of t-SNE or UMAP. They're widely used, and they work well in many analytic situations. But that doesn't mean they work equally well for every dataset and every analytical goal.
-
-Still, people often apply the method they're familiar with to whatever problem they encounter.
-
-The second pattern was cherry-picking of hyperparameters. Rather than systematically searching for settings that preserve the data well, people might use the defaults, choose settings arbitrarily, or settle on an output that looks good.
-
-So why were people doing this, and how can we address this problem?
+For example, I improve existing dimensionality reudction techniques to make it better preserve the original multidimensional data,
 -->
 
 ---
 layout: source
-title: WhyOverreliance
+title: WhyCherryPicking
 clicks: 0
 sourceSlide: 21
 ---
@@ -137,42 +151,9 @@ sourceSlide: 21
 <SnuSlide :source-page="21" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 21)
+and also accelerate the process of optimizng hyperparameters, thereby making it eaiser for analysts to obtain projections that well depicts the original data in short amount of time. 
 
-For the first problem, one reason was a lack of access to specialized techniques.
-
-If you're a biologist or a chemist, the methods you're most likely to encounter are the famous, general-purpose ones. You may not know that another method would be more suitable for your particular analysis.
-
-So part of my work has been to design and deploy specialized techniques that improve on those familiar methods.
-
-UMATO is one example. It builds on UMAP to better preserve structures that can be difficult to capture with the original method.
-
-The goal is to give analysts a better option for those cases.
--->
-
----
-layout: source
-title: WhyCherryPicking
-clicks: 0
-sourceSlide: 22
----
-
-<SnuSlide :source-page="22" />
-
-<!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 22)
-
-For hyperparameters, the problem was a little different. People often knew that optimization mattered. They knew that it is important. But they couldn't wait for it to finish, as the process required substantial amount of time.
-
-So I asked: can we make that process faster by looking at the dataset itself?
-
-The intuition is simple. Some datasets are more complex than others, so they shouldn't all receive the same amount of computational effort.
-
-We characterize the dataset and predict the quality a method is likely to achieve. Once the search reaches that predicted level, we stop it instead of continuing to try more settings.
-
-[식의 흐름을 위에서 아래로 가리킨다. 기호는 읽지 않는다]
-
-That avoids unnecessary search and reduces the time people have to wait.
+However, despite all these technical solutions,
 -->
 
 ---
@@ -185,19 +166,11 @@ sourceSlide: 23
 <SnuSlide :source-page="23" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 23)
+there exists one fundamental problem.
 
-Okay, so, These approaches helped a lot. But they didn't solve the whole problem.
+the problem is that novice analysts are actually not aware of these inevitable information loss in multidimensional data visualization. 
 
-Even with a better technique and better settings, distortion can still remain. And novice analysts may not realize that.
-
-Think about a globe. Even this three-dimensional surface can't be flattened into a map while preserving all of its geometry. Different maps make different compromises.
-
-[지구본과 지도들을 차례로 가리킨다]
-
-Now imagine a dataset with many more dimensions. We shouldn't expect everything to fit perfectly into two.
-
-For reliable analysis, people need to account for that distortion. But what if they don't even know it's there,
+For reliable analysis, people need to account for that distortion, or information loss, but actually people do not care about it, and it makes the analysis with dimensionality reduction projections unreliable.
 -->
 
 ---
@@ -210,11 +183,9 @@ sourceSlide: 24
 <SnuSlide :source-page="24" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 24)
+So, my approach here to mitigate this problem was to make an interaction with the multidimensional visualization more intelligent, so that even in cases where people are not aware of information loss, the system can instead be aware of it and fix it. 
 
-Can we help people analyze reliably multidimensional data?
-
-My approach here was to make a familiar interaction, which is brushing, intelligent. Let me first show you what happens with an ordinary brush.
+So let's see what I did.
 -->
 
 ---
@@ -227,17 +198,15 @@ sourceSlide: 25
 <SnuSlide :source-page="25" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 25)
+As we can see in the title, the interaction that I've focused on is brushing, which is one of the most fundamental interactions in visual analytics. 
+But here, conventional brushing is not good for multidimensional data analysis.  
 
-Here we have housing data from California. The map shows location, while the other views show multidimensional attributes such as income, house value, and house age.
+So here, we have housing data from California. The map shows location, while the other views show multidimensional attributes such as income and house value.
 
-Suppose I want to find a group of places with similar characteristics across these attributes, and see how these groups are distributed across the map.
+Suppose I want to find a group of places with similar characteristics across these attributes, which means that I aim to find multidimensional clusters, and see how these clusters are distributed across the map.
 
-With an ordinary brush, I can select points that are close together on the map. But being geographically close doesn't necessarily mean being similar in income, house value, or the other attributes.
-
-And places with very similar characteristics might be far apart on the map.
-
-So I can select what looks like a group in two dimensions, without finding the group I actually wanted in the multidimensional data.
+With this ordinary brush, I can select points that are close together on the map. But being geographically close doesn't necessarily mean being similar in multidimensional space. 
+So I can select a group that is geographically clustered in two dimensions, but I cannot find a group that is well clustered and meaningful in the original multidimensional space.
 -->
 
 ---
@@ -250,17 +219,11 @@ sourceSlide: 26
 <SnuSlide :source-page="26" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 26)
+and to address this problem, I propose Distortion-aware Brushing.
 
-What if the brush could look at that multidimensional data instead of me?
+In distortion-aware brushing,  as users starts brushing, the system continuously analyzes the underlying multidimensional data instead of the user and recommends which points to select next to form a multidimensional cluster.
 
-That's the idea of Distortion-aware Brushing.
-
-As the user brushes, the system continuously analyzes the underlying attributes and recommends which points to select next.
-
-[클릭으로 분석과 추천의 왕복을 보여준다]
-
-The user chooses the recommendations that match their intent. And Here's how it works.
+The user can then just accept the recommendations that match their intent. And Here's how it works.
 -->
 
 ---
@@ -273,11 +236,9 @@ sourceSlide: 27
 <SnuSlide :source-page="27" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 27)
-
 First, the user looks at the visualization and identifies a region they want to investigate.
 
-They just need a place to start.
+Then,
 -->
 
 ---
@@ -290,11 +251,9 @@ sourceSlide: 28
 <SnuSlide :source-page="28" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 28)
+They move the brush to that region, hovering over some points.
 
-They move the brush to that region.
-
-Some nearby points may only look similar because of their position on the screen. Other points that really are similar in the underlying attributes may be farther away.
+Now you can see that the points are highlighted based on their similarity to the hovered points; if they are closer in the multidimensional space, they will have high opacity.
 -->
 
 ---
@@ -307,11 +266,9 @@ sourceSlide: 29
 <SnuSlide :source-page="29" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 29)
+Then, the system now constructs a lens around the starting points.
 
-The system now constructs a lens around the starting points.
-
-You can think of this as a small window into the multidimensional relationships that the original view isn't showing clearly.
+This is something like a magic lens that allows us to see multidimensional relationships. After the lens is constructed,
 -->
 
 ---
@@ -324,13 +281,9 @@ sourceSlide: 30
 <SnuSlide :source-page="30" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 30)
+points that are similar to the hovered points in the multidimensional space comes closer, and points that are dissimilar are kicked out. This allows users to have multidimensional clusters also clustered in the 2D space. 
 
-Inside that lens, the system adjusts the displayed positions.
-
-Points that look close but are dissimilar in the underlying multidimensional data move away. Points that are similar but were separated in the view move closer.
-
-That makes relevant points easier to reach. We're changing their displayed positions, not the original data.
+And remaining things is easy.
 -->
 
 ---
@@ -343,11 +296,7 @@ sourceSlide: 31
 <SnuSlide :source-page="31" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 31)
-
-The user can now press the mouse button and start brushing the points they want.
-
-The lens helps them select points with similar attributes.
+The user can now press the mouse button and start brushing, and as they proceed the brushing,
 -->
 
 ---
@@ -360,9 +309,7 @@ sourceSlide: 32
 <SnuSlide :source-page="32" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 32)
-
-As the selection changes, the system updates the lens using the points that have been brushed.
+the system updates the lens accordingly, so that
 -->
 
 ---
@@ -375,11 +322,7 @@ sourceSlide: 33
 <SnuSlide :source-page="33" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 33)
-
-The user continues brushing, and the system continues updating the lens.
-
-They build up a group that's similar in the multidimensional data, even if it wasn't obvious in the original view.
+users can build up a cluster that stays together in the multidimensional data, even if it wasn't apparent in the original view, and
 -->
 
 ---
@@ -392,46 +335,9 @@ sourceSlide: 34
 <SnuSlide :source-page="34" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 34)
+Finally, they can release the mouse button to confirm the selection.
 
-Finally, they release the mouse button to confirm the selection.
-
-That's the whole interaction, and let me show you what it looks like with the California housing data, which we had just seen before.
--->
-
----
-layout: source
-title: CaliforniaDabDemo
-clicks: 0
-sourceSlide: 35
----
-
-<SnuSlide :source-page="35" />
-
-<!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 35)
-
-[슬라이드 전체 70초. 아래 발화와 조작을 함께 진행한다. 두 집단까지만 보여준다]
-
-Let's start around San Francisco and San Jose. Suppose I'm interested in places with urban housing characteristics.
-
-[첫 위치에 hover]
-
-When I move the brush here, notice that some points from around Los Angeles come closer. They're far away geographically, but similar across the attributes we're using.
-
-[첫 집단을 선택]
-
-I can include those points in the same group.
-
-Now let's start another brush in a more rural area.
-
-[New brush 후 두 번째 집단을 짧게 선택]
-
-We get a different group. We can compare the distributions: for example, the income and house values in the first group are higher than in this second group.
-
-[Original positions로 원래 위치를 보여준다]
-
-So we're identifying and comparing groups across multiple attributes, rather than just drawing a boundary around neighboring places on the map.
+That's the whole interaction, and let me show you the effectiveness of the system.
 -->
 
 ---
@@ -444,15 +350,9 @@ sourceSlide: 36
 <SnuSlide :source-page="36" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 36)
+I evaluated whether Distortion-aware brushing actually helps people select multidimensional clusters more accurately.
 
-We then evaluated whether this interaction actually helps people select groups more accurately.
-
-In our user studies, we compared it with existing brushing techniques,
-
-[과제 시연을 잠깐 보여준다]
-
-Where, participants selected groups under different amounts of distortion.
+We compared it against existing brushing techniques, where the task was to extract multidimensional clusters from the projection with distortions or information loss. and the results were quite interesting.
 -->
 
 ---
@@ -465,23 +365,35 @@ sourceSlide: 37
 <SnuSlide :source-page="37" />
 
 <!--
-Source: https://hyeonword.com/job-talk-2026/s/snu-job-talk/ (slide 37)
+When distortion was low, which means that there is a small amount of information loss, all the techniques performed similarly good. 
 
-When distortion was low, which means that the information loss is small, all the techniques performed similarly.
-
-[클릭으로 high distortion 결과 공개]
-
-But when distortion was high, the other techniques lost accuracy, while Distortion-aware Brushing remained more accurate.
-
-Okay, so the conclusion is that,
-
-I enable novice analysts to analyze data and gain insights in a more reliable manner.
-
-Now, suppose they've anyway found something interesting.
-
-[다음 38]
+But when distortion was high, which means that the projection has a large amount of information loss, the other techniques lost accuracy, while Distortion-aware Brushing remained to be most accurate.
 -->
 
+
+---
+layout: source
+title: CaliforniaDabDemo
+clicks: 0
+sourceSlide: 35
+---
+
+<SnuSlide :source-page="35" />
+
+<!--
+So let's see how distortion-aware brushing truly helps multidimensional data analysis, again with the California housing dataset.
+
+Let's start around San Francisco and San Jose. Suppose I'm interested in places with urban housing characteristics.
+
+When I move the brush here, notice that some points from around Los Angeles come closer. They're far away geographically, but similar across the attributes we're using.
+
+I can include those points in the same group.
+Now let's start another brush in a more rural area.
+
+We get a different group. We can compare the distributions: for example, the income and house values in the first group are higher than in this second group.
+
+So we're identifying and comparing groups across multiple attributes, rather than just drawing a boundary around neighboring places on the map.
+-->
 
 ---
 layout: source
@@ -492,7 +404,9 @@ clicks: 0
 <DabProject />
 
 <!--
-Project website: https://distortion-aware-brushing.github.io/site/
+And the good news here is that Distortion-aware brushing is available online as an open-source. 
+
+Please feel free to add Distortion-aware brushing in your projects, and I'd like to provide any help doing that.
 -->
 
 ---
@@ -504,10 +418,7 @@ clicks: 0
 <VisClosing />
 
 <!--
-Presentation dates, individual talk times, and rooms verified against the official IEEE VIS 2026 program on November 1, 2026. All times are Boston / US Eastern.
-Distortion-aware Brushing: https://www.ieeevis.org/year/2026/program/content/55468113-2b87-4aee-b5e5-15176242d1b3/
-Stop Misusing t-SNE and UMAP: https://www.ieeevis.org/year/2026/program/content/8f097b32-b19a-4015-852e-65c2b68adc89/
-Visualization Autocomplete: https://www.ieeevis.org/year/2026/program/content/729acd33-e386-47c3-96f9-ed8efe84c8e7/
-UMATO: https://www.ieeevis.org/year/2026/program/content/e3c6e201-9387-4b45-9046-e4d6834316b6/
-Profile affiliation and faculty-position statement supplied by Hyeon Jeon.
+Okay, so, this is the end of the presentation, and again, the good news is that, if you liked my presentation, there is still three more chances for you to watch it again. I have four full paper presentations this year, and this is just the beginning.
+
+and another thing I'd like to mention is that, I'm currently on the job market and looking for a faculty position worldwide. Please feel free to reach out to me if you have any opportunities.
 -->

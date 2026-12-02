@@ -51,8 +51,10 @@ npm run dev
 npm run build:dab
 ```
 
-Open http://localhost:3045/dab/. The deck contains 22 slides: the title slide, then SNU job-talk slides 17, 20, 21, and 22–37, followed by the project link and QR code, and a closing slide with all four VIS talks and Hyeon Jeon’s profile.
+Open http://localhost:3045/dab/. The deck contains 22 slides: the title slide, then SNU job-talk slides 18–21 and 23–37, followed by the project link and QR code, and a closing slide with all four VIS talks and Hyeon Jeon’s profile.
 Order, click counts, and notes: `decks/distortion-aware-brushing/slides.md`.
+
+Open presenter and audience views on the same deck URL. Local development also synchronizes different browsers through the server; the static Pages build synchronizes windows in the same browser. Linked brushing and the live DAB demo share selections, relocated points, painter size, view toggles, and resets between windows; a new audience window receives the current state. Presenter cursor position and shape follow the element under the pointer across all five decks. The handwritten-digit replay uses a shared playback clock. Arrow keys and PageUp/PageDown continue to navigate when a demo control has keyboard focus; mouse clicks on demo buttons release focus so Space also advances afterward. Presenter page changes and click reveals are relayed to the audience. Navigation follows the presenter; opening an audience window on an older page cannot move the presenter backwards. This window synchronization also works in the static Pages build. Verify with `python scripts/check-presenter-sync.py` (or `--base-url` for another local build URL; add `--isolated-audience` to verify the local server relay independently of same-browser messaging).
 Editable slide contents: `decks/distortion-aware-brushing/source/snu-slides.tsx`.
 `components/SnuSlide.vue` connects the original React interactions to Slidev navigation, click reveals, and page numbering. The deck reuses the Autocomplete cover theme and keeps its own images and content.
 
@@ -67,7 +69,7 @@ Build it with `npm run build:misuse`.
 
 ## 4. UMATO
 
-Open http://localhost:3045/umato/. The deck contains 14 slides: title and authors, the VIS 2022 presentation, the expanded-work motivation, the 2022-to-2026 transition, algorithm motivation and pipeline, recorded UMAP/UMATO optimization on 3,000 Fashion-MNIST images, accuracy and local/global trade-offs, runtime evidence, hyperparameter guidelines, the GitHub link with QR code, a four-click Ph.D. reflection, and the shared closing slide with all four talks crossed out.
+Open http://localhost:3045/umato/. The deck contains 15 slides: title and authors, the initial GitHub commit from June 20, 2020, the VIS 2022 presentation, the expanded-work motivation, the 2022-to-2026 transition, algorithm motivation and pipeline, recorded UMAP/UMATO optimization on 3,000 Fashion-MNIST images, accuracy and local/global trade-offs, runtime evidence, hyperparameter guidelines, the GitHub link with QR code, a four-click Ph.D. reflection, and the shared closing slide with all four talks crossed out.
 
 Edit `decks/umato/slides.md`; cover styles are in `decks/umato/layouts/umato-cover.vue`. Build with `npm run build:umato`.
 

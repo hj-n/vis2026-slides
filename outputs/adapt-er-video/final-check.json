@@ -1,0 +1,613 @@
+{
+  "text": " example, adapting English news or article in the reading context, with much more still to investigate. Extending this idea to other languages is maybe become a design opportunity, which is not something this study has established. The future I hope for is not one where we have to learn another language, and it's one where learning a language no longer has to be separate or bothersome tasks for everyone. Thank you for listening.",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0.0,
+      "end": 5.86,
+      "text": " example, adapting English news or article in the reading context, with much more still",
+      "tokens": [
+        50365,
+        1365,
+        11,
+        34942,
+        3669,
+        2583,
+        420,
+        7222,
+        294,
+        264,
+        3760,
+        4319,
+        11,
+        365,
+        709,
+        544,
+        920,
+        50667
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.21735080284408376,
+      "compression_ratio": 1.6153846153846154,
+      "no_speech_prob": 7.056730200183381e-12,
+      "words": [
+        {
+          "word": " example,",
+          "start": 0.0,
+          "end": 0.5,
+          "probability": 0.796875
+        },
+        {
+          "word": " adapting",
+          "start": 0.72,
+          "end": 1.08,
+          "probability": 0.638671875
+        },
+        {
+          "word": " English",
+          "start": 1.08,
+          "end": 1.44,
+          "probability": 0.94873046875
+        },
+        {
+          "word": " news",
+          "start": 1.44,
+          "end": 1.76,
+          "probability": 0.98828125
+        },
+        {
+          "word": " or",
+          "start": 1.76,
+          "end": 1.96,
+          "probability": 0.96728515625
+        },
+        {
+          "word": " article",
+          "start": 1.96,
+          "end": 2.34,
+          "probability": 0.5546875
+        },
+        {
+          "word": " in",
+          "start": 2.34,
+          "end": 2.8,
+          "probability": 0.978515625
+        },
+        {
+          "word": " the",
+          "start": 2.8,
+          "end": 3.18,
+          "probability": 0.90771484375
+        },
+        {
+          "word": " reading",
+          "start": 3.18,
+          "end": 3.5,
+          "probability": 0.98876953125
+        },
+        {
+          "word": " context,",
+          "start": 3.5,
+          "end": 4.02,
+          "probability": 0.984375
+        },
+        {
+          "word": " with",
+          "start": 4.28,
+          "end": 5.08,
+          "probability": 0.9921875
+        },
+        {
+          "word": " much",
+          "start": 5.08,
+          "end": 5.36,
+          "probability": 0.9619140625
+        },
+        {
+          "word": " more",
+          "start": 5.36,
+          "end": 5.58,
+          "probability": 0.9931640625
+        },
+        {
+          "word": " still",
+          "start": 5.58,
+          "end": 5.86,
+          "probability": 0.6572265625
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 5.86,
+      "end": 12.66,
+      "text": " to investigate. Extending this idea to other languages is maybe become a design opportunity,",
+      "tokens": [
+        50667,
+        281,
+        15013,
+        13,
+        9881,
+        2029,
+        341,
+        1558,
+        281,
+        661,
+        8650,
+        307,
+        1310,
+        1813,
+        257,
+        1715,
+        2650,
+        11,
+        51031
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.21735080284408376,
+      "compression_ratio": 1.6153846153846154,
+      "no_speech_prob": 7.056730200183381e-12,
+      "words": [
+        {
+          "word": " to",
+          "start": 5.86,
+          "end": 6.18,
+          "probability": 0.98046875
+        },
+        {
+          "word": " investigate.",
+          "start": 6.18,
+          "end": 6.74,
+          "probability": 0.99560546875
+        },
+        {
+          "word": " Extending",
+          "start": 7.36,
+          "end": 8.0,
+          "probability": 0.9892578125
+        },
+        {
+          "word": " this",
+          "start": 8.0,
+          "end": 8.26,
+          "probability": 0.97802734375
+        },
+        {
+          "word": " idea",
+          "start": 8.26,
+          "end": 8.6,
+          "probability": 0.9912109375
+        },
+        {
+          "word": " to",
+          "start": 8.6,
+          "end": 8.98,
+          "probability": 0.9794921875
+        },
+        {
+          "word": " other",
+          "start": 8.98,
+          "end": 9.36,
+          "probability": 0.98828125
+        },
+        {
+          "word": " languages",
+          "start": 9.36,
+          "end": 9.76,
+          "probability": 0.98486328125
+        },
+        {
+          "word": " is",
+          "start": 9.76,
+          "end": 10.1,
+          "probability": 0.323486328125
+        },
+        {
+          "word": " maybe",
+          "start": 10.1,
+          "end": 11.12,
+          "probability": 0.7041015625
+        },
+        {
+          "word": " become",
+          "start": 11.12,
+          "end": 11.74,
+          "probability": 0.5732421875
+        },
+        {
+          "word": " a",
+          "start": 11.74,
+          "end": 11.86,
+          "probability": 0.99072265625
+        },
+        {
+          "word": " design",
+          "start": 11.86,
+          "end": 12.1,
+          "probability": 0.98828125
+        },
+        {
+          "word": " opportunity,",
+          "start": 12.1,
+          "end": 12.66,
+          "probability": 0.9951171875
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 12.92,
+      "end": 20.44,
+      "text": " which is not something this study has established. The future I hope for is not one where we",
+      "tokens": [
+        51031,
+        597,
+        307,
+        406,
+        746,
+        341,
+        2979,
+        575,
+        7545,
+        13,
+        440,
+        2027,
+        286,
+        1454,
+        337,
+        307,
+        406,
+        472,
+        689,
+        321,
+        51382
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.21735080284408376,
+      "compression_ratio": 1.6153846153846154,
+      "no_speech_prob": 7.056730200183381e-12,
+      "words": [
+        {
+          "word": " which",
+          "start": 12.92,
+          "end": 13.42,
+          "probability": 0.99169921875
+        },
+        {
+          "word": " is",
+          "start": 13.42,
+          "end": 13.68,
+          "probability": 0.994140625
+        },
+        {
+          "word": " not",
+          "start": 13.68,
+          "end": 14.06,
+          "probability": 0.9873046875
+        },
+        {
+          "word": " something",
+          "start": 14.06,
+          "end": 14.44,
+          "probability": 0.998046875
+        },
+        {
+          "word": " this",
+          "start": 14.44,
+          "end": 14.72,
+          "probability": 0.8935546875
+        },
+        {
+          "word": " study",
+          "start": 14.72,
+          "end": 15.02,
+          "probability": 0.9970703125
+        },
+        {
+          "word": " has",
+          "start": 15.02,
+          "end": 15.28,
+          "probability": 0.99462890625
+        },
+        {
+          "word": " established.",
+          "start": 15.28,
+          "end": 15.76,
+          "probability": 0.99658203125
+        },
+        {
+          "word": " The",
+          "start": 16.2,
+          "end": 16.84,
+          "probability": 0.95556640625
+        },
+        {
+          "word": " future",
+          "start": 16.84,
+          "end": 17.16,
+          "probability": 0.95068359375
+        },
+        {
+          "word": " I",
+          "start": 17.16,
+          "end": 17.4,
+          "probability": 0.81787109375
+        },
+        {
+          "word": " hope",
+          "start": 17.4,
+          "end": 17.62,
+          "probability": 0.99267578125
+        },
+        {
+          "word": " for",
+          "start": 17.62,
+          "end": 17.9,
+          "probability": 0.95068359375
+        },
+        {
+          "word": " is",
+          "start": 17.9,
+          "end": 18.18,
+          "probability": 0.98095703125
+        },
+        {
+          "word": " not",
+          "start": 18.18,
+          "end": 18.42,
+          "probability": 0.98876953125
+        },
+        {
+          "word": " one",
+          "start": 18.42,
+          "end": 18.86,
+          "probability": 0.5302734375
+        },
+        {
+          "word": " where",
+          "start": 18.86,
+          "end": 20.18,
+          "probability": 0.9462890625
+        },
+        {
+          "word": " we",
+          "start": 20.18,
+          "end": 20.44,
+          "probability": 0.98828125
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 20.44,
+      "end": 26.3,
+      "text": " have to learn another language, and it's one where learning a language no longer has",
+      "tokens": [
+        51382,
+        362,
+        281,
+        1466,
+        1071,
+        2856,
+        11,
+        293,
+        309,
+        311,
+        472,
+        689,
+        2539,
+        257,
+        2856,
+        572,
+        2854,
+        575,
+        51679
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.21735080284408376,
+      "compression_ratio": 1.6153846153846154,
+      "no_speech_prob": 7.056730200183381e-12,
+      "words": [
+        {
+          "word": " have",
+          "start": 20.44,
+          "end": 20.78,
+          "probability": 0.9697265625
+        },
+        {
+          "word": " to",
+          "start": 20.78,
+          "end": 21.52,
+          "probability": 0.98779296875
+        },
+        {
+          "word": " learn",
+          "start": 21.52,
+          "end": 21.78,
+          "probability": 0.99609375
+        },
+        {
+          "word": " another",
+          "start": 21.78,
+          "end": 22.02,
+          "probability": 0.9697265625
+        },
+        {
+          "word": " language,",
+          "start": 22.02,
+          "end": 22.46,
+          "probability": 0.9951171875
+        },
+        {
+          "word": " and",
+          "start": 22.72,
+          "end": 23.38,
+          "probability": 0.93017578125
+        },
+        {
+          "word": " it's",
+          "start": 23.38,
+          "end": 23.7,
+          "probability": 0.78759765625
+        },
+        {
+          "word": " one",
+          "start": 23.7,
+          "end": 23.96,
+          "probability": 0.9970703125
+        },
+        {
+          "word": " where",
+          "start": 23.96,
+          "end": 24.34,
+          "probability": 0.98779296875
+        },
+        {
+          "word": " learning",
+          "start": 24.34,
+          "end": 25.04,
+          "probability": 0.9794921875
+        },
+        {
+          "word": " a",
+          "start": 25.04,
+          "end": 25.2,
+          "probability": 0.99609375
+        },
+        {
+          "word": " language",
+          "start": 25.2,
+          "end": 25.5,
+          "probability": 0.9970703125
+        },
+        {
+          "word": " no",
+          "start": 25.5,
+          "end": 25.78,
+          "probability": 0.9921875
+        },
+        {
+          "word": " longer",
+          "start": 25.78,
+          "end": 26.06,
+          "probability": 0.99853515625
+        },
+        {
+          "word": " has",
+          "start": 26.06,
+          "end": 26.3,
+          "probability": 0.9931640625
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 2630,
+      "start": 26.3,
+      "end": 30.42,
+      "text": " to be separate or bothersome tasks for everyone. Thank you for listening.",
+      "tokens": [
+        50365,
+        281,
+        312,
+        4994,
+        420,
+        33980,
+        423,
+        9608,
+        337,
+        1518,
+        13,
+        1044,
+        291,
+        337,
+        4764,
+        13,
+        50573
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.32631150881449383,
+      "compression_ratio": 1.028169014084507,
+      "no_speech_prob": 2.6748169651424902e-12,
+      "words": [
+        {
+          "word": " to",
+          "start": 26.3,
+          "end": 26.44,
+          "probability": 0.65771484375
+        },
+        {
+          "word": " be",
+          "start": 26.44,
+          "end": 26.6,
+          "probability": 0.958984375
+        },
+        {
+          "word": " separate",
+          "start": 26.6,
+          "end": 27.12,
+          "probability": 0.94384765625
+        },
+        {
+          "word": " or",
+          "start": 27.12,
+          "end": 27.52,
+          "probability": 0.90966796875
+        },
+        {
+          "word": " bothersome",
+          "start": 27.52,
+          "end": 27.96,
+          "probability": 0.6630859375
+        },
+        {
+          "word": " tasks",
+          "start": 27.96,
+          "end": 28.24,
+          "probability": 0.97998046875
+        },
+        {
+          "word": " for",
+          "start": 28.24,
+          "end": 28.44,
+          "probability": 0.91259765625
+        },
+        {
+          "word": " everyone.",
+          "start": 28.44,
+          "end": 28.74,
+          "probability": 0.873046875
+        },
+        {
+          "word": " Thank",
+          "start": 29.38,
+          "end": 29.92,
+          "probability": 0.9814453125
+        },
+        {
+          "word": " you",
+          "start": 29.92,
+          "end": 30.02,
+          "probability": 0.99755859375
+        },
+        {
+          "word": " for",
+          "start": 30.02,
+          "end": 30.14,
+          "probability": 0.99658203125
+        },
+        {
+          "word": " listening.",
+          "start": 30.14,
+          "end": 30.42,
+          "probability": 0.99853515625
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

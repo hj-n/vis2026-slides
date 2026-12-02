@@ -23,7 +23,7 @@ const assetBase = import.meta.env.BASE_URL
 
 <style scoped>
 .hyperparameter-guidelines { position: relative; width: 100%; height: 100%; background: #fff; color: #111; font-family: Arial, sans-serif; }
-.hyperparameter-guidelines h1 { position: absolute; left: 96px; top: 104px; margin: 0; font-size: 72px; line-height: 1.2; font-weight: 400; }
+.hyperparameter-guidelines h1 { position: absolute; left: 96px; top: 72px; margin: 0; font-size: 72px; line-height: 1.2; font-weight: 400; }
 .subtitle { position: absolute; left: 96px; top: 235px; margin: 0; font-size: 46px; line-height: 1.4; }
 .hub-chart { position: absolute; left: 96px; top: 340px; width: 1150px; height: auto; }
 .hub-options { position: absolute; left: 180px; top: 915px; width: 1066px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 55px; }

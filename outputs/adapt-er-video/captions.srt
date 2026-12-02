@@ -1,0 +1,471 @@
+1
+00:00:00,900 --> 00:00:05,410
+Hello. This is Hyeon. Today, I will present Adapt-ER.
+
+2
+00:00:06,080 --> 00:00:08,980
+Democratizing Extensive Reading by Tailoring Web Content.
+
+3
+00:00:09,700 --> 00:00:12,180
+I wish I were there in Detroit with you.
+
+4
+00:00:12,400 --> 00:00:17,370
+I had initially planned to attend in person, but a faculty job interview that
+
+5
+00:00:17,400 --> 00:00:20,240
+I could not reschedule means I am presenting remotely.
+
+6
+00:00:20,480 --> 00:00:23,700
+Sorry for that. So, thank you for having me anyway.
+
+7
+00:00:24,140 --> 00:00:28,970
+Let me begin with something that has followed throughout my research
+
+8
+00:00:29,000 --> 00:00:30,980
+life, which is learning English.
+
+9
+00:00:33,140 --> 00:00:37,750
+As a non-native English speaker, I have spent a lot of time trying to become more
+
+10
+00:00:37,780 --> 00:00:42,850
+comfortable with the language. But learning English often felt almost like a
+
+11
+00:00:42,880 --> 00:00:45,640
+second job. I already had research to do.
+
+12
+00:00:45,760 --> 00:00:50,850
+I had papers to read, and other work to finish, and then I needed to find
+
+13
+00:00:50,880 --> 00:00:52,280
+separate time to study English.
+
+14
+00:00:52,500 --> 00:00:55,360
+The challenge was not a lack of reasons to learn.
+
+15
+00:00:55,500 --> 00:01:00,450
+It was the extra task of making room for learning alongside everything else I wanted
+
+16
+00:01:00,480 --> 00:01:01,330
+to do.
+
+17
+00:01:02,880 --> 00:01:07,890
+That made me wonder whether those two activities really needed to stay
+
+18
+00:01:07,920 --> 00:01:12,650
+separate, but if the things I already wanted to read could also help me
+
+19
+00:01:12,680 --> 00:01:13,840
+learn English.
+
+20
+00:01:14,640 --> 00:01:18,520
+Instead of choosing between reading something interesting and studying a language,
+
+21
+00:01:18,660 --> 00:01:21,490
+I could keep reading with an appropriate amount of support.
+
+22
+00:01:21,520 --> 00:01:24,890
+This is the motivation behind Adapt-ER.
+
+23
+00:01:25,320 --> 00:01:30,090
+We want to make self-selected web reading more workable for language learners so
+
+24
+00:01:30,120 --> 00:01:33,720
+the language can fit into an activity they already care about.
+
+25
+00:01:35,360 --> 00:01:40,490
+Our rationale here is that the web gives us an enormous choice of interesting
+
+26
+00:01:40,520 --> 00:01:45,310
+material, but the difficulty of an article rarely matches an
+
+27
+00:01:45,340 --> 00:01:50,580
+individual reader. You encounter an unfamiliar word, stop to look it up,
+
+28
+00:01:50,940 --> 00:01:55,340
+return to the sentence, and then stop again at the next word.
+
+29
+00:01:55,620 --> 00:02:00,470
+Each lookup may help locally, but repeated interruptions can make it hard to keep
+
+30
+00:02:00,500 --> 00:02:05,430
+reading. Here, studying English depends on sustaining that reading activity with
+
+31
+00:02:05,460 --> 00:02:07,540
+interesting, manageable material.
+
+32
+00:02:08,220 --> 00:02:11,800
+So the problem is not simply finding something interesting to read.
+
+33
+00:02:11,960 --> 00:02:14,880
+It is being able to keep reading it.
+
+34
+00:02:16,660 --> 00:02:18,710
+That's why we developed Adapt-ER.
+
+35
+00:02:18,740 --> 00:02:23,750
+Adapt-ER is a browser extension system that adapts the page the reader
+
+36
+00:02:23,780 --> 00:02:26,620
+already wants to read to their English proficiency.
+
+37
+00:02:27,340 --> 00:02:32,470
+First, a short vocabulary profiling step gives the system an initial picture
+
+38
+00:02:32,500 --> 00:02:34,560
+of which words the reader knows.
+
+39
+00:02:34,980 --> 00:02:40,050
+The reader then chooses an article and Adapt-ER system, rewrites its
+
+40
+00:02:40,080 --> 00:02:45,230
+text in place to make the vocabulary more manageable while keeping its context.
+
+41
+00:02:45,260 --> 00:02:50,330
+As they read as users read, they can mark individual words as known
+
+42
+00:02:50,360 --> 00:02:53,180
+or unknown through lightweight interactions on the page.
+
+43
+00:02:53,540 --> 00:02:58,230
+That feedback updates the vocabulary profile used for later adaptations, where I
+
+44
+00:02:58,260 --> 00:03:02,250
+would like to clarify here that our short study did not establish a long-term benefit
+
+45
+00:03:02,280 --> 00:03:07,310
+from accumulating those updates. The important design rationale is that the
+
+46
+00:03:07,340 --> 00:03:12,410
+learner keeps control over what to read while the support stays inside the reading
+
+47
+00:03:12,440 --> 00:03:13,290
+activity.
+
+48
+00:03:15,380 --> 00:03:20,640
+Here, our goal is not to remove every unfamiliar word.
+
+49
+00:03:21,300 --> 00:03:26,410
+Adapt-ER uses a target of about 5% of unfamiliar words as a
+
+50
+00:03:26,440 --> 00:03:31,500
+baseline. The system keeps some contextually important words such as milestone,
+
+51
+00:03:31,840 --> 00:03:36,190
+for example in this slide, while simplifying other words, for example, convened can
+
+52
+00:03:36,220 --> 00:03:40,580
+become gathered and interdisciplinary can become between different fields.
+
+53
+00:03:41,200 --> 00:03:46,090
+Note that 5% is a controllable design targets, not the proven
+
+54
+00:03:46,120 --> 00:03:48,560
+universal optimum for language learning.
+
+55
+00:03:50,820 --> 00:03:55,310
+So you will be curious about how our system works, and whether it is better than
+
+56
+00:03:55,340 --> 00:04:00,320
+naively prompting LLMs. Actually, we first asked a language model to adapt
+
+57
+00:04:00,360 --> 00:04:04,700
+an entire article while handling the vocabulary profile and the target ratio.
+
+58
+00:04:05,060 --> 00:04:10,190
+So with GPT-5, the mean unfamiliar word ratio was close to target, around
+
+59
+00:04:10,220 --> 00:04:15,180
+6%, so it is quite good, but an article took more than 200 seconds on average.
+
+60
+00:04:15,780 --> 00:04:17,530
+Then, the GPT-4.1
+
+61
+00:04:18,180 --> 00:04:23,030
+baseline was much faster. It comes at 3.4 seconds, but its mean
+
+62
+00:04:23,060 --> 00:04:25,880
+unfamiliar word ratio was over 10%.
+
+63
+00:04:26,720 --> 00:04:30,900
+Those are two very different failures for our reading tool.
+
+64
+00:04:31,000 --> 00:04:35,290
+We needed both controllable difficulty and a response time that could fit
+
+65
+00:04:35,320 --> 00:04:38,460
+in everyday browsing.
+
+66
+00:04:41,440 --> 00:04:46,720
+The solution here was to divide the work according to what each part can do reliably.
+
+67
+00:04:47,320 --> 00:04:51,430
+Code, rule-based code, matches the vocabulary profile, counts occurrence, and
+
+68
+00:04:51,460 --> 00:04:55,690
+calculates the unfamiliar word budget, while the model ranks unfamiliar words by the
+
+69
+00:04:55,720 --> 00:05:00,890
+importance in context. Code then constructs the Keep and Simplify lists
+
+70
+00:05:00,920 --> 00:05:02,810
+and splits the article into paragraphs.
+
+71
+00:05:02,840 --> 00:05:07,910
+The model rewrites each paragraph with those explicit constraints, and code
+
+72
+00:05:07,940 --> 00:05:11,240
+sends the requests in parallel and reassembles the results.
+
+73
+00:05:11,660 --> 00:05:16,720
+Our pipeline with GPT-4.1, again which is quite a small model,
+
+74
+00:05:17,100 --> 00:05:18,520
+averaged 5.71%
+
+75
+00:05:19,200 --> 00:05:24,110
+unfamiliar words, 4.8 seconds per article, and only 2 cents are needed per
+
+76
+00:05:24,140 --> 00:05:28,620
+article. And this result shows that our pipeline anyway worked well.
+
+77
+00:05:29,940 --> 00:05:35,070
+Okay, so then what we did is that we evaluated Adapt-ER with 12 native
+
+78
+00:05:35,100 --> 00:05:38,180
+Korean speakers who are learning English.
+
+79
+00:05:38,420 --> 00:05:43,370
+Each person read Google News articles which they are interested in for 20 minutes
+
+80
+00:05:43,400 --> 00:05:48,010
+per condition, one with Adapt-ER and one without, of course, in counterbalanced
+
+81
+00:05:48,040 --> 00:05:48,890
+order.
+
+82
+00:05:49,540 --> 00:05:54,170
+We asked whether adapting the page helped them sustain reading rather than testing
+
+83
+00:05:54,200 --> 00:05:55,600
+their English improvement.
+
+84
+00:05:57,680 --> 00:06:02,440
+Participants read faster with Adapt-ER and use the tooltip, which is for dictionary,
+
+85
+00:06:02,740 --> 00:06:05,580
+less open than when reading ordinary webpages.
+
+86
+00:06:09,900 --> 00:06:14,310
+That suggests the adapted pages reduce the amount of interruption
+
+87
+00:06:14,340 --> 00:06:16,540
+involved in getting through an article.
+
+88
+00:06:16,860 --> 00:06:21,190
+In interviews, participants described a shift from decoding unfamiliar words towards
+
+89
+00:06:21,220 --> 00:06:25,290
+following the meaning, and one participant compared ordinary reading to working
+
+90
+00:06:25,320 --> 00:06:30,440
+through an English exam. So the participant reported pleasure, confidence,
+
+91
+00:06:30,520 --> 00:06:35,510
+relaxation, and motivation, and were also descriptively and said that his
+
+92
+00:06:35,540 --> 00:06:40,090
+motivation were also descriptively higher, although we do not make significant claims
+
+93
+00:06:40,120 --> 00:06:43,960
+for those ratings. We do not have quantitative claims for that.
+
+94
+00:06:44,980 --> 00:06:49,610
+In summary, we observed faster reading, fewer lookups, and descriptively
+
+95
+00:06:49,640 --> 00:06:52,620
+higher reported engagement in this small study.
+
+96
+00:06:52,800 --> 00:06:56,910
+We did not demonstrate vocabulary acquisition or long-term learning effects in
+
+97
+00:06:56,940 --> 00:07:01,730
+English proficiency. It is also worth noting that the evaluation involved Korean
+
+98
+00:07:01,760 --> 00:07:06,310
+speakers reading English news on a desktop, so other languages or device
+
+99
+00:07:06,340 --> 00:07:09,960
+settings remain in open questions.
+
+100
+00:07:11,720 --> 00:07:16,590
+Anyway, our promising results and Adapt-ER bring me to a question
+
+101
+00:07:16,620 --> 00:07:21,550
+beyond our study. If AI can translate everything, why learn another
+
+102
+00:07:21,580 --> 00:07:22,430
+language?
+
+103
+00:07:22,960 --> 00:07:26,660
+Translation is useful, and I do not want to argue against it.
+
+104
+00:07:26,900 --> 00:07:31,800
+But learning a language can build a relationship with people, culture, and history.
+
+105
+00:07:32,360 --> 00:07:36,120
+Sometimes I want more than an answer in a language I know.
+
+106
+00:07:36,180 --> 00:07:40,280
+I want to help getting closer to the original culture and the country.
+
+107
+00:07:41,280 --> 00:07:46,390
+Adapt-ER makes me interested in AI that supports learning alongside AI that can
+
+108
+00:07:46,420 --> 00:07:47,280
+speak for us.
+
+109
+00:07:48,860 --> 00:07:53,230
+That is the future I hope this interaction points toward, making the world more
+
+110
+00:07:53,260 --> 00:07:56,360
+learnable through the things we already want to do.
+
+111
+00:07:57,140 --> 00:07:59,530
+Adapt-ER offers only one small example.
+
+112
+00:07:59,560 --> 00:08:04,550
+Adapted English news or article in the reading context, with much more
+
+113
+00:08:04,580 --> 00:08:09,090
+still to investigate. Extending this idea to other languages is
+
+114
+00:08:09,120 --> 00:08:14,250
+maybe become a design opportunity, which is not something this study has
+
+115
+00:08:14,280 --> 00:08:19,410
+established. The future I hope for is not one where we
+
+116
+00:08:19,440 --> 00:08:24,470
+have to learn another language, and it's one where learning a language
+
+117
+00:08:24,500 --> 00:08:27,710
+no longer has to be a separate or burdensome task for everyone.
+
+118
+00:08:27,740 --> 00:08:30,500
+Thank you for listening. Thank you.

@@ -1,0 +1,79 @@
+[1.26–9.88] Hello. This is Hyeon. Today, I will present Adapt-ER. Democratizing Extensive Reading by Tailoring Web Content.
+[10.70–22.30] I wish I were there in Detroit with you. I had initially planned to attend in person, but a faculty job interview that I could not reschedule means I am presenting remotely. Sorry for that.
+[22.30–31.88] So, thank you for having me anyway. Let me begin with something that has followed throughout my research life, which is learning English.
+[34.14–40.20] As a non-native English speaker, I have spent a lot of time trying to become more comfortable with the language.
+[40.78–44.38] But learning English often felt almost like a second job.
+[44.38–53.18] I already had research to do. I had papers to read, and other work to finish, and then I needed to find separate time to study English.
+[53.50–61.90] The challenge was not a lack of reasons to learn. It was the extra task of making room for learning alongside everything else I wanted to do.
+[63.88–74.74] That made me wonder whether those two activities really needed to stay separate, but if the things I already wanted to read could also help me learn English.
+[75.64–82.52] Instead of choosing between reading something interesting and studying a language, I could keep reading with an appropriate amount of support.
+[82.52–94.62] This is the motivation behind Adapt-ER. We want to make self-selected web reading more workable for language learners so the language can fit into an activity they already care about.
+[96.36–107.22] Our rationale here is that the web gives us an enormous choice of interesting material, but the difficulty of an article rarely matches an individual reader.
+[107.22–116.24] You encounter an unfamiliar word, stop to look it up, return to the sentence, and then stop again at the next word.
+[116.62–121.76] Each lookup may help locally, but repeated interruptions can make it hard to keep reading.
+[122.34–128.44] Here, studying English depends on sustaining that reading activity with interesting, manageable material.
+[129.22–135.78] So the problem is not simply finding something interesting to read. It is being able to keep reading it.
+[137.66–147.52] That's why we developed Adapt-ER. Adapt-ER is a browser extension system that adapts the page the reader already wants to read to their English proficiency.
+[148.34–155.46] First, a short vocabulary profiling step gives the system an initial picture of which words the reader knows.
+[155.98–166.26] The reader then chooses an article and Adapt-ER system, rewrites its text in place to make the vocabulary more manageable while keeping its context.
+[166.26–174.08] As they read as users read, they can mark individual words as known or unknown through lightweight interactions on the page.
+[174.54–185.08] That feedback updates the vocabulary profile used for later adaptations, where I would like to clarify here that our short study did not establish a long-term benefit from accumulating those updates.
+[185.08–193.94] The important design rationale is that the learner keeps control over what to read while the support stays inside the reading activity.
+[196.38–201.54] Here, our goal is not to remove every unfamiliar word.
+[202.30–207.82] Adapt-ER uses a target of about 5% of unfamiliar words as a baseline.
+[207.82–221.48] The system keeps some contextually important words such as milestone, for example in this slide, while simplifying other words, for example, convened can become gathered and interdisciplinary can become between different fields.
+[222.20–229.46] Note that 5% is a controllable design targets, not the proven universal optimum for language learning.
+[231.82–237.60] So you will be curious about how our system works, and whether it is better than naively prompting LLMs.
+[237.60–245.60] Actually, we first asked a language model to adapt an entire article while handling the vocabulary profile and the target ratio.
+[246.06–256.08] So with GPT-5, the mean unfamiliar word ratio was close to target, around 6%, so it is quite good, but an article took more than 200 seconds on average.
+[256.78–266.78] Then, the GPT-4.1 baseline was much faster. It comes at 3.4 seconds, but its mean unfamiliar word ratio was over 10%.
+[267.72–271.80] Those are two very different failures for our reading tool.
+[272.00–279.36] We needed both controllable difficulty and a response time that could fit in everyday browsing.
+[282.44–287.62] The solution here was to divide the work according to what each part can do reliably.
+[288.32–293.02] Code, rule-based code, matches the vocabulary profile, counts occurrence, and calculates
+[293.02–297.50] the unfamiliar word budget, while the model ranks unfamiliar words by the importance in
+[297.50–298.04] context.
+[298.62–303.84] Code then constructs the Keep and Simplify lists and splits the article into paragraphs.
+[303.84–309.74] The model rewrites each paragraph with those explicit constraints, and code sends the requests
+[309.74–312.14] in parallel and reassembles the results.
+[312.66–321.06] Our pipeline with GPT-4.1, again which is quite a small model, averaged 5.71% unfamiliar words,
+[321.44–325.52] 4.8 seconds per article, and only 2 cents are needed per article.
+[326.16–329.52] And this result shows that our pipeline anyway worked well.
+[330.94–338.26] Okay, so then what we did is that we evaluated Adapt-ER with 12 native Korean speakers who
+[338.26–339.08] are learning English.
+[339.42–345.02] Each person read Google News articles which they are interested in for 20 minutes per condition,
+[345.38–349.32] one with Adapt-ER and one without, of course, in counterbalanced order.
+[350.54–355.98] We asked whether adapting the page helped them sustain reading rather than testing their English
+[355.98–356.50] improvement.
+[358.68–364.04] Participants read faster with Adapt-ER and use the tooltip, which is for dictionary, less
+[364.04–366.48] open than when reading ordinary webpages.
+[370.90–376.86] That suggests the adapted pages reduce the amount of interruption involved in getting through
+[376.86–377.44] an article.
+[377.86–382.58] In interviews, participants described a shift from decoding unfamiliar words towards following
+[382.58–388.00] the meaning, and one participant compared ordinary reading to working through an English exam.
+[388.28–395.36] So the participant reported pleasure, confidence, relaxation, and motivation, and were also descriptively
+[395.36–401.12] and said that his motivation were also descriptively higher, although we do not make significant claims
+[401.12–401.88] for those ratings.
+[402.04–404.86] We do not have quantitative claims for that.
+[405.98–412.48] In summary, we observed faster reading, fewer lookups, and descriptively higher reported engagement
+[412.48–413.52] in this small study.
+[413.80–418.70] We did not demonstrate vocabulary acquisition or long-term learning effects in English proficiency.
+[418.70–424.76] It is also worth noting that the evaluation involved Korean speakers reading English news on
+[424.76–430.86] a desktop, so other languages or device settings remain in open questions.
+[432.72–438.56] Anyway, our promising results and Adapt-ER bring me to a question beyond our study.
+[438.96–443.12] If AI can translate everything, why learn another language?
+[443.96–447.56] Translation is useful, and I do not want to argue against it.
+[447.90–452.70] But learning a language can build a relationship with people, culture, and history.
+[453.36–457.02] Sometimes I want more than an answer in a language I know.
+[457.18–461.18] I want to help getting closer to the original culture and the country.
+[462.28–468.18] Adapt-ER makes me interested in AI that supports learning alongside AI that can speak for us.
+[469.86–474.74] That is the future I hope this interaction points toward, making the world more learnable
+[475.34–477.26] through the things we already want to do.
+[478.14–480.56] Adapt-ER offers only one small example.
+[480.56–486.74] Adapted English news or article in the reading context, with much more still to investigate.
+[487.36–492.66] Extending this idea to other languages is maybe become a design opportunity,
+[492.96–495.76] which is not something this study has established.
+[496.42–502.46] The future I hope for is not one where we have to learn another language,
+[502.72–508.74] and it's one where learning a language no longer has to be a separate or burdensome task for everyone.
+[508.74–510.42] Thank you for listening.
+[510.86–511.40] Thank you.

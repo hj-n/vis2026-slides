@@ -88,9 +88,24 @@ Bridging Local and Global Structures for Reliable Visual Analytics with Dimensio
 />
 
 <!--
-Title, author order, and author portraits: https://www.hyeonjeon.com/assets/pdf/jeon25tvcg2.pdf
-Hyeon Jeon: Aarhus University, as requested for these decks.
-Current affiliations: Jake Hyun — Cornell University (https://jakehyun.com/); Taehyun Yang — University of Maryland (paper biography); Gyehun Go — KAIST (https://hunrotation.github.io/).
+Hi, this is Hyeon; I'm currently a postdoc in Aarhus University. Thanks you for having me here.
+Today, I'll present our TVCG paper, which is about a new dimensionality reduction technique called UMATO, and is authored by me, many other authors from different universities, and my Ph.D. advisor, Jinwook Seo.
+-->
+
+---
+layout: source
+title: This work was initiated in 2020.
+clicks: 0
+---
+
+<ProjectOrigins />
+
+<!--
+So before we start with the algorithm, I would also like to briefly introduce the history of this work.
+
+This work was actually initiated in 2020, when I was a master's student. So now I recently received my Ph.D., so it was a long time ago. 
+
+And actually, although I'm the first author of this paper, the project was not initiated by me. It was initiated by Kwon Ko, now a Ph.D. student at Stanford University. After he worked on this project for a while, he became more interested in other areas of HCI and visualization, so I volunteered to lead this project instead of him.
 -->
 
 ---
@@ -102,7 +117,9 @@ clicks: 0
 <FirstPresentation />
 
 <!--
-User-supplied VIS 2022 presentation screenshot. The relative phrase “three years ago” is replaced by the explicit year shown in the image.
+and we worked together hard, making UMATO to be a short paper at IEEE VIS 2022. 
+
+So I presented UMATO in Oklahoma, and actually that was my very first in-person conference presentation. I still remember the time that I was very nervoused, sweating in front of people presenting this work.
 -->
 
 ---
@@ -113,6 +130,12 @@ clicks: 0
 
 <FirstPresentation revisiting />
 
+<!--
+and now, four years has passed, and a first-year Ph.D. student now holds a Ph.D., became a postdoc, and seeking for a faculty position. 
+
+And here, you may ask: Okay, this project has been presented in IEEE VIS four years ago, and why it should be presented once again?
+-->
+
 ---
 layout: source
 title: UMATO — From research prototype to practice
@@ -121,6 +144,12 @@ clicks: 0
 
 <UmatoEvolution />
 
+<!--
+So from now on, to answer that question, I'll explain what have been happened throuhgout last four years, and why this project, UMATO, worths to be a TVCG paper and the second chance for VIS presentation. 
+
+My point is that, while UMATO in 2022 is a research prototype, UMATO in 2026 is now a product that is ready for practical use and also being used in practice.
+-->
+
 ---
 layout: source
 title: Why UMATO?
@@ -128,6 +157,18 @@ clicks: 0
 ---
 
 <WhyUmato />
+
+<!--
+Okay, so, finally, what is UMATO?
+
+UMATO is tha abbreviation of uniform manifold approximation with two-phase optimization. And this is a variant of a famous dimensionality reduction called UMAP, which is also known as uniform manifold approximation and projection. 
+
+Here, I do not want to say that UMATO is an improvement of UMAP, because UMATO improves UMAP in some aspects, but also sacrifices something to make that improvement.
+
+What UMATO does it, if provides an alternative persepctive of analyzing high-dimensional data. 
+
+While UMAP focus on preserving the local, neighborhood structure of data, UMATO aims to both preserve local structure and their global arrangement. So it outperforms UMAP in terms of preserving cluster density or their arrangment, but falls short in preserving neighbhor structure.
+-->
 
 ---
 layout: source
@@ -138,7 +179,11 @@ clicks: 0
 <WhyUmato diagram />
 
 <!--
-UMATO and UMAP pipeline comparison image supplied by the user.
+And this shows why such difference exists.
+
+While UMAP optimizes every points simultaneouly, UMATO first optimizes only the representative points of the high-dimensional data, which we call as hub points. So here, we do not make any approximation, so that these hub points can well formulate the skeletal layout that well preserves global structure.
+
+Then, we put remaining points into the projection and make local adjustments of points. By doing so, we preserve both local and global structures. Just for claification, exactly, preserves global structures well while sacrificing a little bit of ability to preserve local structure.
 -->
 
 ---
@@ -150,13 +195,7 @@ clicks: 0
 <OptimizationComparison />
 
 <!--
-Real optimizer trajectories on the same 3,000 Fashion-MNIST images, input pixels scaled to [0,1], seed 42, n_neighbors=50, min_dist=0.1, PCA initialization, one thread.
-UMAP: umap-learn 0.5.7, 200 epochs. UMATO: source commit recorded in public/optimization/metadata.json, hub_num=400 (375 hubs selected for this dataset), 20 global epochs and 50 local epochs.
-UMAP and UMATO global snapshots are sampled every two epochs; UMATO local snapshots are sampled every epoch. Snapshots are taken within one uninterrupted fit per method; read-only instrumentation is checked against an uninstrumented fit, with exactly matching final arrays. No repeated fitting/restarting to synthesize intermediate epochs.
-UMATO shows only hub points during global optimization, then fades non-hub points in at their recorded initialization coordinates during a short initialization interval. Existing hubs retain their position and change radius smoothly. Final disconnected points fade in at their actual coordinates. No synthetic motion from hubs is added.
-Each panel uses one fixed square viewport across its complete trajectory. The affine scale change at the global-to-local boundary is the algorithm's own normalization; the same transformation is applied to all global frames for visual continuity.
-Playback maps the two traces independently to presentation time, not real computation time. UMATO global optimization and its initialization transition retain their timing; local optimization plays at twice its prior speed. UMAP is synchronized to finish with UMATO. Canvas interpolation smooths transitions between genuine recorded snapshots.
-Recorder: scripts/animation/record-optimization.py. Full parameters, class counts, hashes, and encoding: public/optimization/metadata.json.
+so this example will help. You can see here that UMAP optimizes everything together, while UMATO first only deals with representative points, or hub points, and then project other points. So this is UMATO, and let's see how our research on UMATO has evolved through past few years.
 -->
 
 ---
@@ -168,10 +207,11 @@ clicks: 0
 <BroaderEvidence />
 
 <!--
-Left: exact KL divergence (sigma 0.1) values from the 2022 paper, Table 1. Two of four evaluated datasets shown; separate bar scales per dataset.
-Right: published average global-quality metric ranks and 95% confidence intervals across 20 datasets, approximately digitized from the TVCG paper Figure 2(b). This is a rank/CI plot, not a raw observation distribution. The original MDS point has no visible interval.
-Data and provenance: data/evaluation-evidence.json.
-The extended paper was published in 2025 and is presented at IEEE VIS 2026.
+The first thing that we did is to upgrade our evaluation.
+
+What we did in 2022 is that, we show that UMATO is good at preserving gloabl structure of high-dimensional data while maintaining its accuracy in preserving local structure, but only with few examples. We only used four datasets, where one of them was synthetic, thus having some difficulty in generalizing our claim about the performance of UMATO. 
+
+And in 2026, now we have an evaluation of UMATO againsts more than 10 widely used dimensionality reduction techniques over 20 datasets. and this comprehensive evaluation provides grounded evidence on the fact that UMATO actually shows a great performance in preserving global structure, while
 -->
 
 ---
@@ -183,10 +223,11 @@ clicks: 0
 <GlobalLocalTradeoff />
 
 <!--
-Global and local quality rankings from the same accuracy evaluation across 20 datasets, TVCG Figure 2(b) and 2(a), respectively. Mean ranks and published 95% CIs approximately digitized from original PDF vector paths.
-Source: https://www.hyeonjeon.com/assets/pdf/jeon25tvcg2.pdf
-Data and provenance: data/evaluation-evidence.json.
-UMATO improves global preservation compared with local techniques, while sacrificing local accuracy relative to t-SNE, UMAP, and PacMAP. It is not uniformly worse than all techniques on local metrics.
+showing competitive performance in preserving local strcutrue, outperforming all other techniques focusing on global structures. 
+
+So this is why I do not want to call UMATO as an improvement of UMAP; it sacrifices local accuracy to be the best in global, so it provides alternative view to investigate high-dimensional data.
+
+and another thing I would like to mention,
 -->
 
 ---
@@ -198,10 +239,13 @@ clicks: 0
 <FasterUmato />
 
 <!--
-2022: https://www.hyeonjeon.com/assets/pdf/jeon22vis_appendix.pdf Appendix G, Table 4, MNIST, 10 runs. UMATO 73.32s / UMAP 26.10s = 2.81x slower.
-2026: https://www.hyeonjeon.com/assets/pdf/jeon25tvcg2.pdf Figure 4 / Section 4.2.1. 20 datasets, 5 runs per technique per dataset. Published mean runtimes and 95% CIs digitized from vector paths. Paper reports about 4x faster than UMAP.
-These are distinct benchmarks and settings, not a direct old-versus-new runtime speedup experiment. Isomap >3 hours is omitted on the left; LAMP and MDS are omitted on the right, as in the original Figure 4.
-Data/provenance: data/runtime-evidence.json.
+is the scalability of UMATO. 
+
+The first version that we showcased at IEEE VIS 2022 was three times slower than UMAP. 
+
+However, our team analyzed the code carefully and optimized it as possible, where an expert in code optimization and parallel computing helped us a lot. as a result, we make it actually, four times faster than UMAP. 
+
+I'm not sure whether this result, which was measured two years ago, is still valid. After that, UMATO is also updated and accelerated with a little help from LLMs, and what I heard is that UMAP is also upgraded a lot. Still, this result shows that anyway the algorithm has improved a lot from 2022.
 -->
 
 ---
@@ -213,9 +257,9 @@ clicks: 0
 <HyperparameterGuidelines />
 
 <!--
-Guidelines from the UMATO TVCG paper, Section 7, Figures 13–14 (pages 14–15): https://www.hyeonjeon.com/assets/pdf/jeon25tvcg2.pdf
-Smaller n_neighbors emphasizes finer local detail. Low min_dist is recommended; around 0.1 worked reliably overall.
-For hub_num, the paper recommends greater than 200 for local tasks and greater than 350 for global tasks, based on 20 datasets. More hubs increase runtime (Section 8.1).
+and finally, we also invested efforts to understand UMATO in more detail and provide guidance in using the algorithm. 
+
+For example, we conduct experiments investigating the impact of hyperparameter settings, and propose a guideline to select hyperparameter value in practice.
 -->
 
 ---
@@ -227,8 +271,11 @@ clicks: 0
 <UmatoProject />
 
 <!--
-GitHub repository screenshot captured November 2, 2026: https://github.com/hyungkwonko/umato
-Both the clickable URL and QR code point to this repository.
+and here, one good news is that UMATO is available for your projects. It is available in GitHub, open-sourced, and thanks to GPT and Claude, now is much less buggy then its original version. 
+
+Please refer to the code using the QR code, where I will give you 7 more seconds to scan it.
+
+OKay! So this was all the explanations about algorithm, and how our research evolved over time. UMATO is truly an useful algorithm that provides alternative perspective to see high-dimensional data, and I would like to welcome everyone here to try it in your analysis or research, if you have a chance to deal with high-dimensional data.
 -->
 
 ---
@@ -240,12 +287,28 @@ clicks: 4
 <PhdReflection />
 
 <!--
-Personal reflection supplied by Hyeon Jeon. Initial view reuses the exact photograph and title placement from slide 3.
-Click 1: hide the photograph and reveal the attribution to Kwon Ko.
-Click 2: reveal that the work was not included in the dissertation.
-Click 3: reveal the six rejections and its parallel development with the Ph.D. journey.
-Click 4: reveal the final round-of-applause line. Earlier reflection lines remain visible.
+And before I finish, I would like to make some retrospect about this paper.
+As I said in the beginning of the presentation, UMATO was my very-first in-person conference presentation as a Ph.D. student.
+
+and here, now, at Boston, I'm again giving UMATO as my final talk about my Ph.D. research. 
+So this work means a lot to me.
+
+[클릭] This work was not originally developed from my idea,
+
+[클릭] and also did not included in my dissertation, although the dissertation is about the practical use of dimensionality reduction.
+
+[클릭] However, thie paper grew with me together alongside my Ph.D. journey, where it had recieved six rejections from many different venues but we never gave up.
+
+[클릭] So, I would like to provide UMATO a big round of applaud.
 -->
+
+---
+layout: source
+title: My dissertation — Beyond algorithms
+clicks: 0
+---
+
+<DissertationPromotion />
 
 ---
 layout: source
@@ -256,5 +319,11 @@ clicks: 0
 <VisClosing />
 
 <!--
-Shared closing slide; all four presentations are marked complete.
+and this is the end of my presentation!
+
+Actually, this was my last conference presentation this year, where I already presented three other full papers before this one. So, all four papers are really good, so if you are interested in these new works, and also my old works, please visit my website.
+
+And one more thing I would like to mention is that I'm current on the job market. I am seeking for a tenure-track faculty position worldwide, so if you are intrested with me and my work, feel free to reach out.
+
+Thanks a lot for listening to my talk, and I'd welcome any questions.
 -->

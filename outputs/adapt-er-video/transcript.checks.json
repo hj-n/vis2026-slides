@@ -1,0 +1,508 @@
+[
+  {
+    "start": 388,
+    "end": 405,
+    "text": " So the participant reported pleasure, confidence, relaxation, and motivation and said that these motivations were also discriminately higher. Although we do not make significant claims for those ratings, we do not have quantitative claims for that.",
+    "segments": [
+      {
+        "id": 0,
+        "seek": 0,
+        "start": 0.0,
+        "end": 10.64,
+        "text": " So the participant reported pleasure, confidence, relaxation, and motivation and said that these motivations were also discriminately higher.",
+        "tokens": [
+          50365,
+          407,
+          264,
+          24950,
+          7055,
+          6834,
+          11,
+          6687,
+          11,
+          30315,
+          11,
+          293,
+          12335,
+          293,
+          848,
+          300,
+          613,
+          39034,
+          645,
+          611,
+          20828,
+          1592,
+          2946,
+          13,
+          50899
+        ],
+        "temperature": 0,
+        "avg_logprob": -0.18559259176254272,
+        "compression_ratio": 1.5308641975308641,
+        "no_speech_prob": 7.533127767411774e-12,
+        "words": [
+          {
+            "word": " So",
+            "start": 0.0,
+            "end": 0.76,
+            "probability": 0.90087890625
+          },
+          {
+            "word": " the",
+            "start": 0.76,
+            "end": 0.92,
+            "probability": 0.91015625
+          },
+          {
+            "word": " participant",
+            "start": 0.92,
+            "end": 1.36,
+            "probability": 0.82763671875
+          },
+          {
+            "word": " reported",
+            "start": 1.36,
+            "end": 1.8,
+            "probability": 0.99609375
+          },
+          {
+            "word": " pleasure,",
+            "start": 1.8,
+            "end": 2.26,
+            "probability": 0.9794921875
+          },
+          {
+            "word": " confidence,",
+            "start": 3.0,
+            "end": 3.32,
+            "probability": 0.99853515625
+          },
+          {
+            "word": " relaxation,",
+            "start": 3.54,
+            "end": 3.98,
+            "probability": 0.99951171875
+          },
+          {
+            "word": " and",
+            "start": 4.24,
+            "end": 4.32,
+            "probability": 0.9990234375
+          },
+          {
+            "word": " motivation",
+            "start": 4.32,
+            "end": 4.88,
+            "probability": 0.99951171875
+          },
+          {
+            "word": " and",
+            "start": 4.88,
+            "end": 6.22,
+            "probability": 0.295166015625
+          },
+          {
+            "word": " said",
+            "start": 6.22,
+            "end": 8.12,
+            "probability": 0.634765625
+          },
+          {
+            "word": " that",
+            "start": 8.12,
+            "end": 8.32,
+            "probability": 0.99609375
+          },
+          {
+            "word": " these",
+            "start": 8.32,
+            "end": 8.54,
+            "probability": 0.324951171875
+          },
+          {
+            "word": " motivations",
+            "start": 8.54,
+            "end": 9.08,
+            "probability": 0.9873046875
+          },
+          {
+            "word": " were",
+            "start": 9.08,
+            "end": 9.38,
+            "probability": 0.9912109375
+          },
+          {
+            "word": " also",
+            "start": 9.38,
+            "end": 9.66,
+            "probability": 0.97412109375
+          },
+          {
+            "word": " discriminately",
+            "start": 9.66,
+            "end": 10.3,
+            "probability": 0.81689453125
+          },
+          {
+            "word": " higher.",
+            "start": 10.3,
+            "end": 10.64,
+            "probability": 0.9931640625
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "seek": 0,
+        "start": 10.84,
+        "end": 16.86,
+        "text": " Although we do not make significant claims for those ratings, we do not have quantitative claims for that.",
+        "tokens": [
+          50922,
+          5780,
+          321,
+          360,
+          406,
+          652,
+          4776,
+          9441,
+          337,
+          729,
+          24603,
+          11,
+          321,
+          360,
+          406,
+          362,
+          27778,
+          9441,
+          337,
+          300,
+          13,
+          51211
+        ],
+        "temperature": 0,
+        "avg_logprob": -0.18559259176254272,
+        "compression_ratio": 1.5308641975308641,
+        "no_speech_prob": 7.533127767411774e-12,
+        "words": [
+          {
+            "word": " Although",
+            "start": 10.84,
+            "end": 11.42,
+            "probability": 0.9794921875
+          },
+          {
+            "word": " we",
+            "start": 11.42,
+            "end": 11.6,
+            "probability": 0.9462890625
+          },
+          {
+            "word": " do",
+            "start": 11.6,
+            "end": 11.72,
+            "probability": 0.97802734375
+          },
+          {
+            "word": " not",
+            "start": 11.72,
+            "end": 11.9,
+            "probability": 1.0
+          },
+          {
+            "word": " make",
+            "start": 11.9,
+            "end": 12.2,
+            "probability": 0.99365234375
+          },
+          {
+            "word": " significant",
+            "start": 12.2,
+            "end": 12.68,
+            "probability": 0.744140625
+          },
+          {
+            "word": " claims",
+            "start": 12.68,
+            "end": 13.12,
+            "probability": 0.90625
+          },
+          {
+            "word": " for",
+            "start": 13.12,
+            "end": 13.36,
+            "probability": 0.9892578125
+          },
+          {
+            "word": " those",
+            "start": 13.36,
+            "end": 13.56,
+            "probability": 0.96923828125
+          },
+          {
+            "word": " ratings,",
+            "start": 13.56,
+            "end": 13.88,
+            "probability": 0.99462890625
+          },
+          {
+            "word": " we",
+            "start": 14.0,
+            "end": 14.16,
+            "probability": 0.98876953125
+          },
+          {
+            "word": " do",
+            "start": 14.16,
+            "end": 14.28,
+            "probability": 0.984375
+          },
+          {
+            "word": " not",
+            "start": 14.28,
+            "end": 14.42,
+            "probability": 0.9990234375
+          },
+          {
+            "word": " have",
+            "start": 14.42,
+            "end": 14.74,
+            "probability": 0.99609375
+          },
+          {
+            "word": " quantitative",
+            "start": 14.74,
+            "end": 15.24,
+            "probability": 0.8466796875
+          },
+          {
+            "word": " claims",
+            "start": 15.24,
+            "end": 16.54,
+            "probability": 0.994140625
+          },
+          {
+            "word": " for",
+            "start": 16.54,
+            "end": 16.72,
+            "probability": 0.9873046875
+          },
+          {
+            "word": " that.",
+            "start": 16.72,
+            "end": 16.86,
+            "probability": 0.95166015625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 495,
+    "end": 512,
+    "text": " Thank you for listening.",
+    "segments": [
+      {
+        "id": 0,
+        "seek": 0,
+        "start": 13.899999999999995,
+        "end": 15.4,
+        "text": " Thank you for listening.",
+        "tokens": [
+          50365,
+          1044,
+          291,
+          337,
+          4764,
+          13,
+          51141
+        ],
+        "temperature": 0,
+        "avg_logprob": -0.5467101335525513,
+        "compression_ratio": 0.75,
+        "no_speech_prob": 6.318960545786956e-12,
+        "words": [
+          {
+            "word": " Thank",
+            "start": 13.899999999999995,
+            "end": 14.459999999999997,
+            "probability": 0.0003237724304199219
+          },
+          {
+            "word": " you",
+            "start": 14.459999999999997,
+            "end": 15.02,
+            "probability": 0.9931640625
+          },
+          {
+            "word": " for",
+            "start": 15.02,
+            "end": 15.12,
+            "probability": 0.95654296875
+          },
+          {
+            "word": " listening.",
+            "start": 15.12,
+            "end": 15.4,
+            "probability": 0.98681640625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "start": 1,
+    "end": 11,
+    "text": " Hello, this is Hyeon. Today, I will present Adapt-ER, Democratizing Extensive Reading by Tailoring Web Content.",
+    "segments": [
+      {
+        "id": 0,
+        "seek": 0,
+        "start": 0.0,
+        "end": 8.9,
+        "text": " Hello, this is Hyeon. Today, I will present Adapt-ER, Democratizing Extensive Reading by Tailoring Web Content.",
+        "tokens": [
+          50365,
+          2425,
+          11,
+          341,
+          307,
+          389,
+          13842,
+          13,
+          2692,
+          11,
+          286,
+          486,
+          1974,
+          49643,
+          12,
+          1598,
+          11,
+          27827,
+          3319,
+          9881,
+          2953,
+          29766,
+          538,
+          46074,
+          3662,
+          9573,
+          30078,
+          13,
+          50865
+        ],
+        "temperature": 0,
+        "avg_logprob": -0.14511257807413738,
+        "compression_ratio": 1.0571428571428572,
+        "no_speech_prob": 7.032772367937534e-12,
+        "words": [
+          {
+            "word": " Hello,",
+            "start": 0.0,
+            "end": 0.88,
+            "probability": 0.84912109375
+          },
+          {
+            "word": " this",
+            "start": 1.88,
+            "end": 2.02,
+            "probability": 0.958984375
+          },
+          {
+            "word": " is",
+            "start": 2.02,
+            "end": 2.18,
+            "probability": 0.99609375
+          },
+          {
+            "word": " Hyeon.",
+            "start": 2.18,
+            "end": 2.38,
+            "probability": 0.477783203125
+          },
+          {
+            "word": " Today,",
+            "start": 2.94,
+            "end": 3.66,
+            "probability": 0.982421875
+          },
+          {
+            "word": " I",
+            "start": 4.02,
+            "end": 4.02,
+            "probability": 0.9931640625
+          },
+          {
+            "word": " will",
+            "start": 4.02,
+            "end": 4.18,
+            "probability": 0.8974609375
+          },
+          {
+            "word": " present",
+            "start": 4.18,
+            "end": 4.54,
+            "probability": 0.9970703125
+          },
+          {
+            "word": " Adapt",
+            "start": 4.54,
+            "end": 4.84,
+            "probability": 0.256103515625
+          },
+          {
+            "word": "-ER,",
+            "start": 4.84,
+            "end": 5.24,
+            "probability": 0.055145263671875
+          },
+          {
+            "word": " Democratizing",
+            "start": 6.02,
+            "end": 6.72,
+            "probability": 0.64208984375
+          },
+          {
+            "word": " Extensive",
+            "start": 6.72,
+            "end": 7.2,
+            "probability": 0.685546875
+          },
+          {
+            "word": " Reading",
+            "start": 7.2,
+            "end": 7.5,
+            "probability": 0.974609375
+          },
+          {
+            "word": " by",
+            "start": 7.5,
+            "end": 7.86,
+            "probability": 0.96337890625
+          },
+          {
+            "word": " Tailoring",
+            "start": 7.86,
+            "end": 8.28,
+            "probability": 0.98046875
+          },
+          {
+            "word": " Web",
+            "start": 8.28,
+            "end": 8.54,
+            "probability": 0.9912109375
+          },
+          {
+            "word": " Content.",
+            "start": 8.54,
+            "end": 8.9,
+            "probability": 0.9833984375
+          }
+        ]
+      }
+    ]
+  }
+]
